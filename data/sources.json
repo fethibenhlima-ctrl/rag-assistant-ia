@@ -1,0 +1,30 @@
+[
+  {
+    "file": "01_grand_modele_de_langage.pdf",
+    "title": "Grand modèle de langage",
+    "url": "https://fr.wikipedia.org/api/rest_v1/page/pdf/Grand_mod%C3%A8le_de_langage",
+    "page": "https://fr.wikipedia.org/wiki/Grand_mod%C3%A8le_de_langage",
+    "license": "CC BY-SA 4.0 (Wikipédia)"
+  },
+  {
+    "file": "02_generation_enrichissement_contextuel_rag.pdf",
+    "title": "Génération à enrichissement contextuel (RAG)",
+    "url": "https://fr.wikipedia.org/api/rest_v1/page/pdf/G%C3%A9n%C3%A9ration_%C3%A0_enrichissement_contextuel",
+    "page": "https://fr.wikipedia.org/wiki/G%C3%A9n%C3%A9ration_%C3%A0_enrichissement_contextuel",
+    "license": "CC BY-SA 4.0 (Wikipédia)"
+  },
+  {
+    "file": "03_transformeur.pdf",
+    "title": "Transformeur",
+    "url": "https://fr.wikipedia.org/api/rest_v1/page/pdf/Transformeur",
+    "page": "https://fr.wikipedia.org/wiki/Transformeur",
+    "license": "CC BY-SA 4.0 (Wikipédia)"
+  },
+  {
+    "file": "04_ingenierie_de_prompt.pdf",
+    "title": "Ingénierie de prompt",
+    "url": "https://fr.wikipedia.org/api/rest_v1/page/pdf/Ing%C3%A9nierie_de_prompt",
+    "page": "https://fr.wikipedia.org/wiki/Ing%C3%A9nierie_de_prompt",
+    "license": "CC BY-SA 4.0 (Wikipédia)"
+  }
+]

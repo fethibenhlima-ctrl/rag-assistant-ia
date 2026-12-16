@@ -1,0 +1,230 @@
+[
+  {
+    "question": "Qu'est-ce qu'un grand modèle de langage ?",
+    "expected_source": "01_grand_modele_de_langage.pdf",
+    "answerable": true,
+    "answer": "**Définition d’un grand modèle de langage (LLM)**  \n\n- **Nature du modèle** : Il s’agit d’un modèle de langage qui possède un **nombre élevé de paramètres** ; on l’appelle également *large language model* (LLM) en anglais[1].  \n- **Architecture et entraînement** : Il repose sur des **réseaux de neurones profonds** entraînés **par apprentissage autosupervisé** à partir d’une **grande quantité de textes**[2].  \n- **Historique et usages** : Les grands modèles de langage sont apparus vers **2017**. Ils sont employés pour la **mise en œuvre d’agents conversationnels** et constituent le **socle technique des moteurs de recherche génératifs**, qui produisent directement des réponses en langage naturel à partir de multiples sources[2].",
+    "sources": [
+      "01_grand_modele_de_langage.pdf, p. 1"
+    ],
+    "retrieved": [
+      "01_grand_modele_de_langage.pdf",
+      "01_grand_modele_de_langage.pdf",
+      "01_grand_modele_de_langage.pdf",
+      "04_ingenierie_de_prompt.pdf",
+      "02_generation_enrichissement_contextuel_rag.pdf"
+    ],
+    "best_score": 0.9143,
+    "insufficient": false,
+    "latency_s": 1.56
+  },
+  {
+    "question": "Quel est le principe de la génération à enrichissement contextuel (RAG) ?",
+    "expected_source": "02_generation_enrichissement_contextuel_rag.pdf",
+    "answerable": true,
+    "answer": "Le principe de la génération à enrichissement contextuel (RAG) consiste à **améliorer les réponses d’un grand modèle de langage (LLM) en lui permettant de récupérer et d’intégrer des informations externes** au moment de la génération, sans nécessiter de ré‑entraînement du modèle.  \n\n- Le RAG est une technique d’optimisation des réponses d’un modèle de langage génératif qui **fait appel à des ressources de données supplémentaires** afin d’enrichir la réponse produite [1].  \n- Il repose sur **un mécanisme de récupération d’informations** qui donne accès à des données au‑delà de l’ensemble d’apprentissage initial du LLM et les utilise lors de la phase de génération [2].  \n- Ainsi, lorsque de nouvelles informations deviennent disponibles, il suffit d’actualiser la base de connaissances externe plutôt que de ré‑entraîner le modèle [2].  \n\nEn résumé, le RAG combine la génération du LLM avec une recherche dynamique d’informations pertinentes dans une source externe, ce qui permet d’obtenir des réponses plus précises, à jour et adaptées à la requête de l’utilisateur. [1][2]",
+    "sources": [
+      "02_generation_enrichissement_contextuel_rag.pdf, p. 1",
+      "02_generation_enrichissement_contextuel_rag.pdf, p. 2"
+    ],
+    "retrieved": [
+      "02_generation_enrichissement_contextuel_rag.pdf",
+      "02_generation_enrichissement_contextuel_rag.pdf",
+      "04_ingenierie_de_prompt.pdf",
+      "04_ingenierie_de_prompt.pdf",
+      "04_ingenierie_de_prompt.pdf"
+    ],
+    "best_score": 0.9272,
+    "insufficient": false,
+    "latency_s": 1.11
+  },
+  {
+    "question": "Quel problème des LLM la génération augmentée par récupération cherche-t-elle à réduire ?",
+    "expected_source": "02_generation_enrichissement_contextuel_rag.pdf",
+    "answerable": true,
+    "answer": "La génération augmentée par récupération (RAG) vise à réduire le problème de **statisme des grands modèles de langage**, qui ne peuvent intégrer de nouvelles informations qu’en étant ré‑entraînés. En ajoutant un mécanisme de récupération d’informations externes, le RAG permet aux LLM d’accéder à des données actualisées sans devoir refaire l’entraînement complet, améliorant ainsi la pertinence et la précision des réponses [1][4].",
+    "sources": [
+      "02_generation_enrichissement_contextuel_rag.pdf, p. 1",
+      "02_generation_enrichissement_contextuel_rag.pdf, p. 2"
+    ],
+    "retrieved": [
+      "02_generation_enrichissement_contextuel_rag.pdf",
+      "04_ingenierie_de_prompt.pdf",
+      "04_ingenierie_de_prompt.pdf",
+      "02_generation_enrichissement_contextuel_rag.pdf",
+      "04_ingenierie_de_prompt.pdf"
+    ],
+    "best_score": 0.8599,
+    "insufficient": false,
+    "latency_s": 1.11
+  },
+  {
+    "question": "Quel mécanisme est au cœur de l'architecture transformeur ?",
+    "expected_source": "03_transformeur.pdf",
+    "answerable": true,
+    "answer": "Le mécanisme central de l’architecture transformeur est le **mécanisme d’attention** (ou auto‑attention), qui permet de traiter les éléments d’une séquence sans recourir à la récurrence [1][2][3].",
+    "sources": [
+      "03_transformeur.pdf, p. 1",
+      "01_grand_modele_de_langage.pdf, p. 1",
+      "03_transformeur.pdf, p. 2"
+    ],
+    "retrieved": [
+      "03_transformeur.pdf",
+      "01_grand_modele_de_langage.pdf",
+      "03_transformeur.pdf",
+      "03_transformeur.pdf",
+      "03_transformeur.pdf"
+    ],
+    "best_score": 0.87,
+    "insufficient": false,
+    "latency_s": 2.06
+  },
+  {
+    "question": "En quelle année et dans quel article l'architecture transformeur a-t-elle été proposée ?",
+    "expected_source": "03_transformeur.pdf",
+    "answerable": true,
+    "answer": "L’architecture du transformeur a été proposée en 2017 dans l’article intitulé **« Attention Is All You Need »** [1][2].",
+    "sources": [
+      "03_transformeur.pdf, p. 1",
+      "01_grand_modele_de_langage.pdf, p. 1"
+    ],
+    "retrieved": [
+      "03_transformeur.pdf",
+      "01_grand_modele_de_langage.pdf",
+      "03_transformeur.pdf",
+      "03_transformeur.pdf",
+      "03_transformeur.pdf"
+    ],
+    "best_score": 0.8741,
+    "insufficient": false,
+    "latency_s": 5.96
+  },
+  {
+    "question": "Qu'est-ce que le prompting few-shot ?",
+    "expected_source": "04_ingenierie_de_prompt.pdf",
+    "answerable": true,
+    "answer": "Le prompting few‑shot désigne une technique d’ingénierie de prompt dans laquelle on fournit au modèle un petit nombre d’exemples directement dans la requête afin qu’il s’en serve comme références pour produire sa réponse.  \n\n- Le prompt inclut ainsi quelques paires d’entrée‑sortie (ex. « maison → house, chat → cat, chien → ») que le modèle doit « apprendre » en contexte, ce qui correspond à l’apprentissage en quelques coups, ou **few‑shot learning** [2].  \n- Cette approche est souvent utilisée avec des systèmes de récupération augmentée (RAG) : les exemples sont récupérés automatiquement à partir d’une base de données et combinés au prompt pour enrichir les sorties du modèle avec des informations pertinentes et récentes [4].\n\nEn résumé, le prompting few‑shot consiste à insérer dans le prompt un nombre limité d’exemples afin de guider le modèle dans la génération de la réponse souhaitée. [2][4]",
+    "sources": [
+      "04_ingenierie_de_prompt.pdf, p. 1",
+      "04_ingenierie_de_prompt.pdf, p. 4"
+    ],
+    "retrieved": [
+      "04_ingenierie_de_prompt.pdf",
+      "04_ingenierie_de_prompt.pdf",
+      "04_ingenierie_de_prompt.pdf",
+      "04_ingenierie_de_prompt.pdf",
+      "04_ingenierie_de_prompt.pdf"
+    ],
+    "best_score": 0.8415,
+    "insufficient": false,
+    "latency_s": 8.81
+  },
+  {
+    "question": "En quoi consiste la technique de la chaîne de pensée (chain-of-thought) ?",
+    "expected_source": "04_ingenierie_de_prompt.pdf",
+    "answerable": true,
+    "answer": "La chaîne de pensée (ou *chain‑of‑thought*, CoT) est une technique d’ingénierie de prompt qui consiste à inciter le grand modèle de langage à résoudre un problème **pas à pas**, en explicitant chaque étape de raisonnement avant de donner la réponse finale.  \n\n- Elle pousse le modèle à adopter une réflexion logique et progressive, ce qui améliore ses capacités de raisonnement sur des tâches nécessitant plusieurs étapes, comme les problèmes arithmétiques [1][2].  \n- Introduite en 2022 par des chercheurs de Google, elle se caractérise par une description détaillée et séquentielle des étapes de résolution, même si cela peut entraîner une sortie plus verbale et une surcharge de calcul [3].  \n\nEn résumé, la chaîne de pensée consiste à faire « raisonner le modèle étape par étape » afin d’obtenir des réponses plus précises sur des problèmes complexes. [1][2][3]",
+    "sources": [
+      "04_ingenierie_de_prompt.pdf, p. 2",
+      "01_grand_modele_de_langage.pdf, p. 9"
+    ],
+    "retrieved": [
+      "04_ingenierie_de_prompt.pdf",
+      "01_grand_modele_de_langage.pdf",
+      "04_ingenierie_de_prompt.pdf",
+      "04_ingenierie_de_prompt.pdf",
+      "04_ingenierie_de_prompt.pdf"
+    ],
+    "best_score": 0.8846,
+    "insufficient": false,
+    "latency_s": 9.99
+  },
+  {
+    "question": "Quelles sont les principales limites ou risques des grands modèles de langage ?",
+    "expected_source": "01_grand_modele_de_langage.pdf",
+    "answerable": true,
+    "answer": "**Principales limites ou risques des grands modèles de langage (LLM) :**\n\n- **Hallucinations** : les LLM peuvent générer des affirmations fausses ou non justifiées par leurs données d’entraînement ; ce phénomène est appelé « hallucination »[3].  \n- **Biais sociaux** : ils peuvent reproduire ou amplifier des biais présents dans les données d’apprentissage, notamment des biais de genre ; par exemple, les modèles peuvent attribuer des rôles ou des caractéristiques selon des normes de genre traditionnelles, créant ainsi des préjugés sexistes[3].  \n- **Sur‑adaptation (overfitting)** : en raison de la taille massive des corpus d’entraînement, les modèles peuvent suradapter à leurs données, ce qui rend l’évaluation difficile et augmente le risque que des parties d’un jeu de test soient accidentellement incluses dans les données d’entraînement[5].  \n- **Défis d’évaluation** : la perplexité sur des ensembles de test non vus est la métrique courante, mais la présence éventuelle de données d’entraînement dans les tests complique l’évaluation fiable des performances des LLM[5].  \n\nCes points résument les limites et risques majeurs identifiés dans le corpus fourni.",
+    "sources": [
+      "01_grand_modele_de_langage.pdf, p. 6",
+      "01_grand_modele_de_langage.pdf, p. 9"
+    ],
+    "retrieved": [
+      "01_grand_modele_de_langage.pdf",
+      "01_grand_modele_de_langage.pdf",
+      "01_grand_modele_de_langage.pdf",
+      "01_grand_modele_de_langage.pdf",
+      "01_grand_modele_de_langage.pdf"
+    ],
+    "best_score": 0.8737,
+    "insufficient": false,
+    "latency_s": 10.29
+  },
+  {
+    "question": "Quelle est la recette traditionnelle du couscous tunisien ?",
+    "expected_source": null,
+    "answerable": false,
+    "answer": "Je ne dispose pas d'informations suffisantes dans le corpus pour répondre à cette question.",
+    "sources": [],
+    "retrieved": [
+      "01_grand_modele_de_langage.pdf",
+      "01_grand_modele_de_langage.pdf",
+      "02_generation_enrichissement_contextuel_rag.pdf",
+      "04_ingenierie_de_prompt.pdf",
+      "04_ingenierie_de_prompt.pdf"
+    ],
+    "best_score": 0.7732,
+    "insufficient": true,
+    "latency_s": 0.03
+  },
+  {
+    "question": "Qui a remporté la Coupe du monde de football 2018 ?",
+    "expected_source": null,
+    "answerable": false,
+    "answer": "Je ne dispose pas d'informations suffisantes dans le corpus pour répondre à cette question.",
+    "sources": [],
+    "retrieved": [
+      "01_grand_modele_de_langage.pdf",
+      "01_grand_modele_de_langage.pdf",
+      "02_generation_enrichissement_contextuel_rag.pdf",
+      "01_grand_modele_de_langage.pdf",
+      "01_grand_modele_de_langage.pdf"
+    ],
+    "best_score": 0.7634,
+    "insufficient": true,
+    "latency_s": 0.03
+  },
+  {
+    "question": "Comment soigner une grippe ?",
+    "expected_source": null,
+    "answerable": false,
+    "answer": "Je ne dispose pas d'informations suffisantes dans le corpus pour répondre à cette question.",
+    "sources": [],
+    "retrieved": [
+      "01_grand_modele_de_langage.pdf",
+      "04_ingenierie_de_prompt.pdf",
+      "02_generation_enrichissement_contextuel_rag.pdf",
+      "04_ingenierie_de_prompt.pdf",
+      "01_grand_modele_de_langage.pdf"
+    ],
+    "best_score": 0.8034,
+    "insufficient": true,
+    "latency_s": 6.96
+  },
+  {
+    "question": "Quel est le prix du pétrole en 2025 ?",
+    "expected_source": null,
+    "answerable": false,
+    "answer": "Je ne dispose pas d'informations suffisantes dans le corpus pour répondre à cette question.",
+    "sources": [],
+    "retrieved": [
+      "04_ingenierie_de_prompt.pdf",
+      "04_ingenierie_de_prompt.pdf",
+      "02_generation_enrichissement_contextuel_rag.pdf",
+      "01_grand_modele_de_langage.pdf",
+      "01_grand_modele_de_langage.pdf"
+    ],
+    "best_score": 0.8393,
+    "insufficient": true,
+    "latency_s": 8.61
+  }
+]

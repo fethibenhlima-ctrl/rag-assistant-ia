@@ -1,0 +1,21 @@
+# Résultats de l'évaluation
+
+Modèle LLM : `openai/gpt-oss-120b` · Embeddings : `intfloat/multilingual-e5-small` · Top-k : 5 · Chunks : 900/150 · Seuil : 0.8
+
+- Retrieval (document attendu dans le Top-k) : **8/8**
+- Questions hors corpus correctement refusées : **4/4**
+
+| # | Question | Réponse | Sources | Retrieval / Refus | Score top-1 | Latence | Pertinence (1-5) |
+|---|---|---|---|---|---|---|---|
+| 1 | Qu'est-ce qu'un grand modèle de langage ? | **Définition d’un grand modèle de langage (LLM)** - **Nature du modèle** : Il s’agit d’un modèle de langage qui possède un **nombre élevé de paramètres** ; on l’appelle également *large language model* (LLM) en anglais[1… | 01_grand_modele_de_langage.pdf, p. 1 | ✅ (rang 1) | 0.914 | 1.6 s | |
+| 2 | Quel est le principe de la génération à enrichissement contextuel (RAG) ? | Le principe de la génération à enrichissement contextuel (RAG) consiste à **améliorer les réponses d’un grand modèle de langage (LLM) en lui permettant de récupérer et d’intégrer des informations externes** au moment de … | 02_generation_enrichissement_contextuel_rag.pdf, p. 1, 02_generation_enrichissement_contextuel_rag.pdf, p. 2 | ✅ (rang 1) | 0.927 | 1.1 s | |
+| 3 | Quel problème des LLM la génération augmentée par récupération cherche-t-elle à réduire ? | La génération augmentée par récupération (RAG) vise à réduire le problème de **statisme des grands modèles de langage**, qui ne peuvent intégrer de nouvelles informations qu’en étant ré‑entraînés. En ajoutant un mécanism… | 02_generation_enrichissement_contextuel_rag.pdf, p. 1, 02_generation_enrichissement_contextuel_rag.pdf, p. 2 | ✅ (rang 1) | 0.860 | 1.1 s | |
+| 4 | Quel mécanisme est au cœur de l'architecture transformeur ? | Le mécanisme central de l’architecture transformeur est le **mécanisme d’attention** (ou auto‑attention), qui permet de traiter les éléments d’une séquence sans recourir à la récurrence [1][2][3]. | 03_transformeur.pdf, p. 1, 01_grand_modele_de_langage.pdf, p. 1, 03_transformeur.pdf, p. 2 | ✅ (rang 1) | 0.870 | 2.1 s | |
+| 5 | En quelle année et dans quel article l'architecture transformeur a-t-elle été proposée ? | L’architecture du transformeur a été proposée en 2017 dans l’article intitulé **« Attention Is All You Need »** [1][2]. | 03_transformeur.pdf, p. 1, 01_grand_modele_de_langage.pdf, p. 1 | ✅ (rang 1) | 0.874 | 6.0 s | |
+| 6 | Qu'est-ce que le prompting few-shot ? | Le prompting few‑shot désigne une technique d’ingénierie de prompt dans laquelle on fournit au modèle un petit nombre d’exemples directement dans la requête afin qu’il s’en serve comme références pour produire sa réponse… | 04_ingenierie_de_prompt.pdf, p. 1, 04_ingenierie_de_prompt.pdf, p. 4 | ✅ (rang 1) | 0.842 | 8.8 s | |
+| 7 | En quoi consiste la technique de la chaîne de pensée (chain-of-thought) ? | La chaîne de pensée (ou *chain‑of‑thought*, CoT) est une technique d’ingénierie de prompt qui consiste à inciter le grand modèle de langage à résoudre un problème **pas à pas**, en explicitant chaque étape de raisonnemen… | 04_ingenierie_de_prompt.pdf, p. 2, 01_grand_modele_de_langage.pdf, p. 9 | ✅ (rang 1) | 0.885 | 10.0 s | |
+| 8 | Quelles sont les principales limites ou risques des grands modèles de langage ? | **Principales limites ou risques des grands modèles de langage (LLM) :** - **Hallucinations** : les LLM peuvent générer des affirmations fausses ou non justifiées par leurs données d’entraînement ; ce phénomène est appel… | 01_grand_modele_de_langage.pdf, p. 6, 01_grand_modele_de_langage.pdf, p. 9 | ✅ (rang 1) | 0.874 | 10.3 s | |
+| 9 | Quelle est la recette traditionnelle du couscous tunisien ? | Je ne dispose pas d'informations suffisantes dans le corpus pour répondre à cette question. | — | ✅ refus | 0.773 | 0.0 s | |
+| 10 | Qui a remporté la Coupe du monde de football 2018 ? | Je ne dispose pas d'informations suffisantes dans le corpus pour répondre à cette question. | — | ✅ refus | 0.763 | 0.0 s | |
+| 11 | Comment soigner une grippe ? | Je ne dispose pas d'informations suffisantes dans le corpus pour répondre à cette question. | — | ✅ refus | 0.803 | 7.0 s | |
+| 12 | Quel est le prix du pétrole en 2025 ? | Je ne dispose pas d'informations suffisantes dans le corpus pour répondre à cette question. | — | ✅ refus | 0.839 | 8.6 s | |

@@ -1,0 +1,14 @@
+[
+  {"question": "Qu'est-ce qu'un grand modèle de langage ?", "expected_source": "01_grand_modele_de_langage.pdf", "answerable": true},
+  {"question": "Quel est le principe de la génération à enrichissement contextuel (RAG) ?", "expected_source": "02_generation_enrichissement_contextuel_rag.pdf", "answerable": true},
+  {"question": "Quel problème des LLM la génération augmentée par récupération cherche-t-elle à réduire ?", "expected_source": "02_generation_enrichissement_contextuel_rag.pdf", "answerable": true},
+  {"question": "Quel mécanisme est au cœur de l'architecture transformeur ?", "expected_source": "03_transformeur.pdf", "answerable": true},
+  {"question": "En quelle année et dans quel article l'architecture transformeur a-t-elle été proposée ?", "expected_source": "03_transformeur.pdf", "answerable": true},
+  {"question": "Qu'est-ce que le prompting few-shot ?", "expected_source": "04_ingenierie_de_prompt.pdf", "answerable": true},
+  {"question": "En quoi consiste la technique de la chaîne de pensée (chain-of-thought) ?", "expected_source": "04_ingenierie_de_prompt.pdf", "answerable": true},
+  {"question": "Quelles sont les principales limites ou risques des grands modèles de langage ?", "expected_source": "01_grand_modele_de_langage.pdf", "answerable": true},
+  {"question": "Quelle est la recette traditionnelle du couscous tunisien ?", "expected_source": null, "answerable": false},
+  {"question": "Qui a remporté la Coupe du monde de football 2018 ?", "expected_source": null, "answerable": false},
+  {"question": "Comment soigner une grippe ?", "expected_source": null, "answerable": false},
+  {"question": "Quel est le prix du pétrole en 2025 ?", "expected_source": null, "answerable": false}
+]
