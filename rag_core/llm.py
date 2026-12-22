@@ -24,6 +24,11 @@ class GroqLLM:
         self.model = model
         self.temperature = temperature
         self.max_tokens = max_tokens
+        self.reset_usage()
+
+    def reset_usage(self) -> None:
+        """Compteurs cumulés (appels, tokens) utilisés par l'étude comparative."""
+        self.usage = {"llm_calls": 0, "input_tokens": 0, "output_tokens": 0}
 
     def chat(self, messages: list[dict], max_tokens: int | None = None) -> str:
         resp = self.client.chat.completions.create(
@@ -32,6 +37,10 @@ class GroqLLM:
             temperature=self.temperature,
             max_tokens=max_tokens or self.max_tokens,
         )
+        if resp.usage is not None:
+            self.usage["llm_calls"] += 1
+            self.usage["input_tokens"] += resp.usage.prompt_tokens or 0
+            self.usage["output_tokens"] += resp.usage.completion_tokens or 0
         content = resp.choices[0].message.content or ""
         # Certains modèles de raisonnement (Qwen) incluent leur réflexion dans la réponse.
         return _THINK.sub("", content).strip()

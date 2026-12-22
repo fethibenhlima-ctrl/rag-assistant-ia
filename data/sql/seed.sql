@@ -1,0 +1,78 @@
+-- Données de la base « Écosystème des grands modèles de langage ».
+-- Valeurs indicatives issues des rapports techniques et annonces publiques des éditeurs
+-- (scores en %, protocoles d'évaluation variables selon les rapports ; NULL = non divulgué).
+PRAGMA foreign_keys = ON;
+
+INSERT INTO organisations (id, nom, pays, annee_fondation, type) VALUES
+ (1,  'OpenAI',                            'États-Unis',             2015, 'entreprise'),
+ (2,  'Google',                            'États-Unis',             1998, 'entreprise'),
+ (3,  'Meta',                              'États-Unis',             2004, 'entreprise'),
+ (4,  'Mistral AI',                        'France',                 2023, 'entreprise'),
+ (5,  'Anthropic',                         'États-Unis',             2021, 'entreprise'),
+ (6,  'Alibaba Cloud',                     'Chine',                  2009, 'entreprise'),
+ (7,  'DeepSeek',                          'Chine',                  2023, 'entreprise'),
+ (8,  'Microsoft',                         'États-Unis',             1975, 'entreprise'),
+ (9,  'Technology Innovation Institute',   'Émirats arabes unis',    2020, 'laboratoire de recherche'),
+ (10, 'BigScience',                        'France',                 2021, 'collectif ouvert');
+
+INSERT INTO modeles (id, nom, organisation_id, date_sortie, annee, parametres_milliards, architecture,
+                     type_transformeur, contexte_tokens, licence, poids_ouverts) VALUES
+ (1,  'BERT-Large',        2,  '2018-10', 2018, 0.34,  'dense',         'encodeur',          512,     'Apache 2.0',               1),
+ (2,  'GPT-2',             1,  '2019-02', 2019, 1.5,   'dense',         'décodeur',          1024,    'MIT',                      1),
+ (3,  'T5-11B',            2,  '2019-10', 2019, 11,    'dense',         'encodeur-décodeur', 512,     'Apache 2.0',               1),
+ (4,  'GPT-3',             1,  '2020-05', 2020, 175,   'dense',         'décodeur',          2048,    'propriétaire',             0),
+ (5,  'BLOOM',             10, '2022-07', 2022, 176,   'dense',         'décodeur',          2048,    'BigScience RAIL',          1),
+ (6,  'GPT-3.5 Turbo',     1,  '2022-11', 2022, NULL,  'non divulguée', 'décodeur',          16385,   'propriétaire',             0),
+ (7,  'GPT-4',             1,  '2023-03', 2023, NULL,  'non divulguée', 'décodeur',          8192,    'propriétaire',             0),
+ (8,  'Llama 2 7B',        3,  '2023-07', 2023, 7,     'dense',         'décodeur',          4096,    'Llama 2 Community',        1),
+ (9,  'Llama 2 70B',       3,  '2023-07', 2023, 70,    'dense',         'décodeur',          4096,    'Llama 2 Community',        1),
+ (10, 'Mistral 7B',        4,  '2023-09', 2023, 7.3,   'dense',         'décodeur',          8192,    'Apache 2.0',               1),
+ (11, 'Falcon 180B',       9,  '2023-09', 2023, 180,   'dense',         'décodeur',          2048,    'Falcon-180B TII License',  1),
+ (12, 'Mixtral 8x7B',      4,  '2023-12', 2023, 46.7,  'MoE',           'décodeur',          32768,   'Apache 2.0',               1),
+ (13, 'Gemini 1.0 Ultra',  2,  '2023-12', 2023, NULL,  'non divulguée', 'décodeur',          32768,   'propriétaire',             0),
+ (14, 'Gemini 1.5 Pro',    2,  '2024-02', 2024, NULL,  'MoE',           'décodeur',          1000000, 'propriétaire',             0),
+ (15, 'Claude 3 Opus',     5,  '2024-03', 2024, NULL,  'non divulguée', 'décodeur',          200000,  'propriétaire',             0),
+ (16, 'Llama 3 8B',        3,  '2024-04', 2024, 8,     'dense',         'décodeur',          8192,    'Llama 3 Community',        1),
+ (17, 'Llama 3 70B',       3,  '2024-04', 2024, 70,    'dense',         'décodeur',          8192,    'Llama 3 Community',        1),
+ (18, 'Phi-3 Mini',        8,  '2024-04', 2024, 3.8,   'dense',         'décodeur',          4096,    'MIT',                      1),
+ (19, 'GPT-4o',            1,  '2024-05', 2024, NULL,  'non divulguée', 'décodeur',          128000,  'propriétaire',             0),
+ (20, 'Claude 3.5 Sonnet', 5,  '2024-06', 2024, NULL,  'non divulguée', 'décodeur',          200000,  'propriétaire',             0),
+ (21, 'Gemma 2 9B',        2,  '2024-06', 2024, 9,     'dense',         'décodeur',          8192,    'Gemma Terms of Use',       1),
+ (22, 'Gemma 2 27B',       2,  '2024-06', 2024, 27,    'dense',         'décodeur',          8192,    'Gemma Terms of Use',       1),
+ (23, 'Llama 3.1 405B',    3,  '2024-07', 2024, 405,   'dense',         'décodeur',          128000,  'Llama 3.1 Community',      1),
+ (24, 'Mistral Large 2',   4,  '2024-07', 2024, 123,   'dense',         'décodeur',          128000,  'Mistral Research License', 1),
+ (25, 'Qwen2.5 72B',       6,  '2024-09', 2024, 72.7,  'dense',         'décodeur',          131072,  'Qwen License',             1),
+ (26, 'o1',                1,  '2024-12', 2024, NULL,  'non divulguée', 'décodeur',          200000,  'propriétaire',             0),
+ (27, 'DeepSeek-V3',       7,  '2024-12', 2024, 671,   'MoE',           'décodeur',          128000,  'DeepSeek License',         1),
+ (28, 'DeepSeek-R1',       7,  '2025-01', 2025, 671,   'MoE',           'décodeur',          128000,  'MIT',                      1),
+ (29, 'gpt-oss-20b',       1,  '2025-08', 2025, 21,    'MoE',           'décodeur',          131072,  'Apache 2.0',               1),
+ (30, 'gpt-oss-120b',      1,  '2025-08', 2025, 117,   'MoE',           'décodeur',          131072,  'Apache 2.0',               1);
+
+-- domaine : MMLU = connaissances générales, HumanEval = code, GSM8K = mathématiques
+INSERT INTO resultats_benchmarks (modele_id, benchmark, domaine, score) VALUES
+ (4,  'MMLU', 'connaissances générales', 43.9),
+ (6,  'MMLU', 'connaissances générales', 70.0), (6,  'HumanEval', 'code', 48.1), (6,  'GSM8K', 'mathématiques', 57.1),
+ (7,  'MMLU', 'connaissances générales', 86.4), (7,  'HumanEval', 'code', 67.0), (7,  'GSM8K', 'mathématiques', 92.0),
+ (8,  'MMLU', 'connaissances générales', 45.3), (8,  'HumanEval', 'code', 12.8), (8,  'GSM8K', 'mathématiques', 14.6),
+ (9,  'MMLU', 'connaissances générales', 68.9), (9,  'HumanEval', 'code', 29.9), (9,  'GSM8K', 'mathématiques', 56.8),
+ (10, 'MMLU', 'connaissances générales', 60.1), (10, 'HumanEval', 'code', 30.5), (10, 'GSM8K', 'mathématiques', 52.2),
+ (11, 'MMLU', 'connaissances générales', 70.6),
+ (12, 'MMLU', 'connaissances générales', 70.6), (12, 'HumanEval', 'code', 40.2), (12, 'GSM8K', 'mathématiques', 74.4),
+ (13, 'MMLU', 'connaissances générales', 90.0), (13, 'HumanEval', 'code', 74.4), (13, 'GSM8K', 'mathématiques', 94.4),
+ (14, 'MMLU', 'connaissances générales', 85.9), (14, 'HumanEval', 'code', 84.1), (14, 'GSM8K', 'mathématiques', 90.8),
+ (15, 'MMLU', 'connaissances générales', 86.8), (15, 'HumanEval', 'code', 84.9), (15, 'GSM8K', 'mathématiques', 95.0),
+ (16, 'MMLU', 'connaissances générales', 68.4), (16, 'HumanEval', 'code', 62.2), (16, 'GSM8K', 'mathématiques', 79.6),
+ (17, 'MMLU', 'connaissances générales', 82.0), (17, 'HumanEval', 'code', 81.7), (17, 'GSM8K', 'mathématiques', 93.0),
+ (18, 'MMLU', 'connaissances générales', 68.8), (18, 'HumanEval', 'code', 58.5), (18, 'GSM8K', 'mathématiques', 82.5),
+ (19, 'MMLU', 'connaissances générales', 88.7), (19, 'HumanEval', 'code', 90.2),
+ (20, 'MMLU', 'connaissances générales', 88.7), (20, 'HumanEval', 'code', 92.0), (20, 'GSM8K', 'mathématiques', 96.4),
+ (21, 'MMLU', 'connaissances générales', 71.3), (21, 'HumanEval', 'code', 40.2), (21, 'GSM8K', 'mathématiques', 68.6),
+ (22, 'MMLU', 'connaissances générales', 75.2), (22, 'HumanEval', 'code', 51.8), (22, 'GSM8K', 'mathématiques', 74.0),
+ (23, 'MMLU', 'connaissances générales', 88.6), (23, 'HumanEval', 'code', 89.0), (23, 'GSM8K', 'mathématiques', 96.8),
+ (24, 'MMLU', 'connaissances générales', 84.0), (24, 'HumanEval', 'code', 92.0),
+ (25, 'MMLU', 'connaissances générales', 86.1), (25, 'HumanEval', 'code', 86.6), (25, 'GSM8K', 'mathématiques', 91.5),
+ (26, 'MMLU', 'connaissances générales', 92.3),
+ (27, 'MMLU', 'connaissances générales', 88.5), (27, 'HumanEval', 'code', 82.6), (27, 'GSM8K', 'mathématiques', 89.3),
+ (28, 'MMLU', 'connaissances générales', 90.8),
+ (29, 'MMLU', 'connaissances générales', 85.3),
+ (30, 'MMLU', 'connaissances générales', 90.0);
