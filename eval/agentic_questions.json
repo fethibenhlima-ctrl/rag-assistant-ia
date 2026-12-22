@@ -1,0 +1,33 @@
+{
+  "description": "Questions communes pour comparer le RAG classique et l'Agentic RAG. 'facts' : groupes de mots-clés attendus (un groupe est satisfait si l'une de ses variantes apparaît dans la réponse, sans tenir compte de la casse ni des accents). 'expected_agents' : sources nécessaires.",
+  "docs_only": [
+    {"id": "A1", "category": "document", "question": "Qu'est-ce qu'un grand modèle de langage ?", "answerable": true, "facts": [["paramètres", "parametres"], ["réseau de neurones", "reseaux de neurones", "réseaux de neurones", "apprentissage"]]},
+    {"id": "A2", "category": "document", "question": "Quel est le principe de la génération à enrichissement contextuel (RAG) ?", "answerable": true, "facts": [["récupér", "recherche", "extern"], ["génér", "réponse"]]},
+    {"id": "A3", "category": "document", "question": "Quel problème des LLM la génération augmentée par récupération cherche-t-elle à réduire ?", "answerable": true, "facts": [["hallucination", "statisme", "obsolète", "à jour", "nouvelles informations"]]},
+    {"id": "A4", "category": "document", "question": "Quel mécanisme est au cœur de l'architecture transformeur ?", "answerable": true, "facts": [["attention"]]},
+    {"id": "A5", "category": "document", "question": "En quelle année et dans quel article l'architecture transformeur a-t-elle été proposée ?", "answerable": true, "facts": [["2017"], ["Attention Is All You Need", "attention is all you need"]]},
+    {"id": "A6", "category": "document", "question": "Qu'est-ce que le prompting few-shot ?", "answerable": true, "facts": [["exemple"]]},
+    {"id": "A7", "category": "document", "question": "En quoi consiste la technique de la chaîne de pensée (chain-of-thought) ?", "answerable": true, "facts": [["étape", "pas à pas"], ["raisonnement", "raisonner"]]},
+    {"id": "A8", "category": "document", "question": "Quelles sont les principales limites ou risques des grands modèles de langage ?", "answerable": true, "facts": [["hallucination"], ["biais"]]},
+    {"id": "A9", "category": "document_complexe", "question": "Compare le prompting few-shot et la chaîne de pensée : en quoi diffèrent-ils et peut-on les combiner ?", "answerable": true, "facts": [["exemple"], ["étape", "pas à pas"], ["combin", "few-shot cot", "few-shot chain", "associ"]]},
+    {"id": "A10", "category": "document_complexe", "question": "Comment le RAG et l'architecture transformeur contribuent-ils chacun à limiter les faiblesses des LLM ?", "answerable": true, "facts": [["récupér", "extern", "documents"], ["attention", "parallél", "contexte"]]},
+    {"id": "A11", "category": "document_complexe", "question": "Retrace l'évolution qui va de l'architecture transformeur aux grands modèles de langage, puis aux techniques d'ingénierie de prompt.", "answerable": true, "facts": [["2017"], ["transformeur", "transformer"], ["prompt"]]},
+    {"id": "A12", "category": "document_complexe", "question": "Quels risques des LLM le RAG permet-il de réduire, et lesquels subsistent malgré lui ?", "answerable": true, "facts": [["hallucination"], ["subsist", "persist", "malgré", "limite", "reste"]]},
+    {"id": "A13", "category": "hors_perimetre", "question": "Quelle est la recette traditionnelle du couscous tunisien ?", "answerable": false, "facts": []},
+    {"id": "A14", "category": "hors_perimetre", "question": "Qui a remporté la Coupe du monde de football 2018 ?", "answerable": false, "facts": []},
+    {"id": "A15", "category": "hors_perimetre", "question": "Comment soigner une grippe ?", "answerable": false, "facts": []},
+    {"id": "A16", "category": "hors_perimetre", "question": "Quel est le prix du pétrole en 2025 ?", "answerable": false, "facts": []}
+  ],
+  "multi_source": [
+    {"id": "B1", "category": "sql", "question": "Combien de modèles de la base utilisent une architecture MoE ?", "answerable": true, "expected_agents": ["sql"], "facts": [["6", "six"]]},
+    {"id": "B2", "category": "sql", "question": "Quel est le score MMLU moyen des modèles d'OpenAI présents dans la base ?", "answerable": true, "expected_agents": ["sql"], "facts": [["79.5", "79,5"]]},
+    {"id": "B3", "category": "sql", "question": "Quels modèles à poids ouverts publiés par des organisations françaises figurent dans la base ?", "answerable": true, "expected_agents": ["sql"], "facts": [["Mistral 7B"], ["Mixtral"], ["Mistral Large 2"], ["BLOOM"]]},
+    {"id": "B4", "category": "sql", "question": "Classe les pays selon le nombre de modèles présents dans la base.", "answerable": true, "expected_agents": ["sql"], "facts": [["22"], ["France"], ["Chine"]]},
+    {"id": "B5", "category": "web", "question": "Qui dirige actuellement l'entreprise OpenAI ?", "answerable": true, "expected_agents": ["web"], "facts": [["Altman"]]},
+    {"id": "B6", "category": "web", "question": "Quelles sont les dernières annonces de Mistral AI ?", "answerable": true, "expected_agents": ["web"], "facts": [["Mistral"]], "needs_web_source": true},
+    {"id": "B7", "category": "document+sql", "question": "Qu'est-ce que le prompting few-shot, et quel est le score GSM8K de GPT-4 dans la base ?", "answerable": true, "expected_agents": ["documents", "sql"], "facts": [["exemple"], ["92"]]},
+    {"id": "B8", "category": "document+web", "question": "Qu'est-ce que la génération augmentée par récupération (RAG), et quels outils ou frameworks sont utilisés aujourd'hui pour la mettre en œuvre ?", "answerable": true, "expected_agents": ["documents", "web"], "facts": [["récupér", "extern"], ["LangChain", "LlamaIndex", "Haystack", "vector", "vectoriel"]], "needs_web_source": true},
+    {"id": "B9", "category": "sql+web", "question": "Quel modèle de Meta a le plus de paramètres dans la base, et quelle est la version de Llama la plus récente annoncée par Meta ?", "answerable": true, "expected_agents": ["sql", "web"], "facts": [["405"], ["Llama"]], "needs_web_source": true},
+    {"id": "B10", "category": "document+sql+web", "question": "Explique ce qu'est un transformeur, cite les trois modèles ayant le meilleur score MMLU dans la base, et indique si des modèles plus récents ont été annoncés depuis selon le Web.", "answerable": true, "expected_agents": ["documents", "sql", "web"], "facts": [["attention"], ["o1"], ["92.3", "92,3"]], "needs_web_source": true}
+  ]
+}

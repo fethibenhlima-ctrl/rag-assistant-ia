@@ -1,3 +1,4 @@
+# --- RAG classique (projet précédent) ---
 streamlit>=1.40
 pymupdf>=1.24
 langchain-text-splitters>=0.3
@@ -6,3 +7,13 @@ chromadb>=0.5
 groq>=0.11
 python-dotenv>=1.0
 requests>=2.31
+
+# --- Agentic RAG ---
+langchain>=1.0
+langchain-core>=1.0
+langgraph>=1.0
+langchain-groq>=1.0
+langchain-tavily>=0.2      # recherche Web (si TAVILY_API_KEY est renseignée)
+ddgs>=9.0                  # recherche Web de repli, sans clé (DuckDuckGo)
+mcp>=2.0                   # serveur MCP (bonus)
+matplotlib>=3.8            # graphiques de l'étude comparative

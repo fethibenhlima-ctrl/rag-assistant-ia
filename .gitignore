@@ -16,3 +16,6 @@ Fiche_reponse_*.docx
 
 .streamlit/secrets.toml
 .DS_Store
+
+# Configuration locale de l'éditeur / agent
+.claude/

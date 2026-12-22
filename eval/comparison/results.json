@@ -1,0 +1,3935 @@
+{
+ "_meta": {
+  "synthesis_model": "openai/gpt-oss-120b",
+  "orchestrator_model": "openai/gpt-oss-20b",
+  "agent_model": "openai/gpt-oss-20b",
+  "verifier_model": "qwen/qwen3.8-27b",
+  "classic_model": "openai/gpt-oss-120b",
+  "top_k": 5,
+  "min_score": 0.8,
+  "web_provider": "duckduckgo",
+  "date": "2026-12-22 23:47"
+ },
+ "docs_only|A1|rag_classique": {
+  "answer": "Un **grand modèle de langage** (ou LLM pour *large language model*) est :\n\n- **Un modèle de langage possédant un nombre élevé de paramètres**, parfois désigné comme modèle linguistique, modèle de langue ou modèle massif de langage [1].\n- **Un système basé sur des réseaux de neurones profonds**, entraîné de façon autosupervisée à partir d’une très grande quantité de textes [2].\n- **Apparu vers 2017**, il est notamment utilisé pour créer des agents conversationnels et constitue le socle technique des moteurs de recherche génératifs qui produisent directement des réponses en langage naturel à partir de multiples sources [2].",
+  "status": "ok",
+  "seconds": 0.98,
+  "usage": {
+   "llm_calls": 1,
+   "input_tokens": 980,
+   "output_tokens": 276
+  },
+  "sources": [
+   {
+    "type": "document",
+    "label": "01_grand_modele_de_langage.pdf, p. 1"
+   }
+  ],
+  "agents": [
+   "documents"
+  ],
+  "best_score": 0.914,
+  "fact_score": 1.0,
+  "refused": false,
+  "correct": true,
+  "id": "A1",
+  "subset": "docs_only",
+  "config": "rag_classique",
+  "category": "document",
+  "question": "Qu'est-ce qu'un grand modèle de langage ?",
+  "answerable": true
+ },
+ "docs_only|A2|rag_classique": {
+  "answer": "Le principe de la génération à enrichissement contextuel (RAG) consiste à coupler, au sein d’un même flux, une phase de **récupération d’informations externes** et une phase **générative** par le grand modèle de langage (LLM).  \n\n1. **Récupération** – Le système interroge une base de connaissances externe (documents, bases de données, etc.) afin d’obtenir des passages pertinents qui ne font pas partie de l’ensemble d’entraînement initial du modèle. Cette étape permet d’enrichir le contexte disponible sans devoir ré‑entraîner le LLM lorsqu’une nouvelle information apparaît [2].  \n\n2. **Intégration au prompt** – Les documents récupérés sont injectés dans l’invite (prompt) du modèle, créant ainsi une « invite augmentée » qui combine les connaissances internes du LLM avec les données externes récupérées [2].  \n\n3. **Génération** – Le LLM utilise à la fois sa représentation interne et le contexte additionnel fourni pour synthétiser une réponse plus précise, fiable et adaptée à la requête de l’utilisateur [1][2].  \n\nEn résumé, le RAG optimise les réponses d’un modèle de langage en lui permettant d’accéder à des ressources d’information supplémentaires au moment de la génération, évitant ainsi le besoin de ré‑entraînement et améliorant la pertinence et la véracité des réponses [1][2][5].",
+  "status": "ok",
+  "seconds": 1.23,
+  "usage": {
+   "llm_calls": 1,
+   "input_tokens": 1073,
+   "output_tokens": 511
+  },
+  "sources": [
+   {
+    "type": "document",
+    "label": "02_generation_enrichissement_contextuel_rag.pdf, p. 1"
+   },
+   {
+    "type": "document",
+    "label": "02_generation_enrichissement_contextuel_rag.pdf, p. 2"
+   },
+   {
+    "type": "document",
+    "label": "04_ingenierie_de_prompt.pdf, p. 4"
+   }
+  ],
+  "agents": [
+   "documents"
+  ],
+  "best_score": 0.927,
+  "fact_score": 1.0,
+  "refused": false,
+  "correct": true,
+  "id": "A2",
+  "subset": "docs_only",
+  "config": "rag_classique",
+  "category": "document",
+  "question": "Quel est le principe de la génération à enrichissement contextuel (RAG) ?",
+  "answerable": true
+ },
+ "docs_only|A3|rag_classique": {
+  "answer": "La génération augmentée par récupération (RAG) cherche à réduire le **problème de la dépendance des grands modèles de langage (LLM) à leur corpus d’entraînement initial**, qui les empêche d’intégrer facilement des informations nouvelles ou spécifiques sans devoir être ré‑entraînés. En ajoutant un mécanisme de récupération d’informations externes, le RAG permet aux LLM d’accéder à des données supplémentaires et à jour, évitant ainsi la nécessité de ré‑entraîner le modèle chaque fois que de nouvelles connaissances apparaissent[1][4].",
+  "status": "ok",
+  "seconds": 0.84,
+  "usage": {
+   "llm_calls": 1,
+   "input_tokens": 1047,
+   "output_tokens": 369
+  },
+  "sources": [
+   {
+    "type": "document",
+    "label": "02_generation_enrichissement_contextuel_rag.pdf, p. 1"
+   },
+   {
+    "type": "document",
+    "label": "02_generation_enrichissement_contextuel_rag.pdf, p. 2"
+   }
+  ],
+  "agents": [
+   "documents"
+  ],
+  "best_score": 0.86,
+  "fact_score": 1.0,
+  "refused": false,
+  "correct": true,
+  "id": "A3",
+  "subset": "docs_only",
+  "config": "rag_classique",
+  "category": "document",
+  "question": "Quel problème des LLM la génération augmentée par récupération cherche-t-elle à réduire ?",
+  "answerable": true
+ },
+ "docs_only|A4|rag_classique": {
+  "answer": "Le cœur de l’architecture du transformeur repose sur le **mécanisme d’attention** (et plus précisément l’auto‑attention), qui permet de traiter les éléments d’une séquence sans recourir à la récurrence [1][2][3].",
+  "status": "ok",
+  "seconds": 0.9,
+  "usage": {
+   "llm_calls": 1,
+   "input_tokens": 1008,
+   "output_tokens": 181
+  },
+  "sources": [
+   {
+    "type": "document",
+    "label": "03_transformeur.pdf, p. 1"
+   },
+   {
+    "type": "document",
+    "label": "01_grand_modele_de_langage.pdf, p. 1"
+   },
+   {
+    "type": "document",
+    "label": "03_transformeur.pdf, p. 2"
+   }
+  ],
+  "agents": [
+   "documents"
+  ],
+  "best_score": 0.87,
+  "fact_score": 1.0,
+  "refused": false,
+  "correct": true,
+  "id": "A4",
+  "subset": "docs_only",
+  "config": "rag_classique",
+  "category": "document",
+  "question": "Quel mécanisme est au cœur de l'architecture transformeur ?",
+  "answerable": true
+ },
+ "docs_only|A5|rag_classique": {
+  "answer": "L’architecture du transformeur a été proposée en 2017, dans l’article intitulé **« Attention Is All You Need »** [1][2].",
+  "status": "ok",
+  "seconds": 0.54,
+  "usage": {
+   "llm_calls": 1,
+   "input_tokens": 1082,
+   "output_tokens": 204
+  },
+  "sources": [
+   {
+    "type": "document",
+    "label": "03_transformeur.pdf, p. 1"
+   },
+   {
+    "type": "document",
+    "label": "01_grand_modele_de_langage.pdf, p. 1"
+   }
+  ],
+  "agents": [
+   "documents"
+  ],
+  "best_score": 0.874,
+  "fact_score": 1.0,
+  "refused": false,
+  "correct": true,
+  "id": "A5",
+  "subset": "docs_only",
+  "config": "rag_classique",
+  "category": "document",
+  "question": "En quelle année et dans quel article l'architecture transformeur a-t-elle été proposée ?",
+  "answerable": true
+ },
+ "docs_only|A6|rag_classique": {
+  "answer": "Le prompting few‑shot consiste à fournir au modèle, dans le prompt, un petit nombre d’exemples illustrant la tâche souhaitée afin qu’il s’en inspire pour générer sa réponse. Cette approche, appelée « apprentissage en quelques coups » (few‑shot learning), se réalise en incluant quelques paires d’entrée‑sortie (ou exemples similaires) directement dans la requête, ce qui permet au modèle d’ajuster son comportement sans nécessiter de ré‑entraînement complet [2][4].",
+  "status": "ok",
+  "seconds": 0.9,
+  "usage": {
+   "llm_calls": 1,
+   "input_tokens": 961,
+   "output_tokens": 237
+  },
+  "sources": [
+   {
+    "type": "document",
+    "label": "04_ingenierie_de_prompt.pdf, p. 1"
+   },
+   {
+    "type": "document",
+    "label": "04_ingenierie_de_prompt.pdf, p. 4"
+   }
+  ],
+  "agents": [
+   "documents"
+  ],
+  "best_score": 0.842,
+  "fact_score": 1.0,
+  "refused": false,
+  "correct": true,
+  "id": "A6",
+  "subset": "docs_only",
+  "config": "rag_classique",
+  "category": "document",
+  "question": "Qu'est-ce que le prompting few-shot ?",
+  "answerable": true
+ },
+ "docs_only|A7|rag_classique": {
+  "answer": "La chaîne de pensée (ou *chain‑of‑thought*, CoT) est une méthode de prompting qui incite le grand modèle de langage à raisonner « pas à pas » en explicitant chaque étape intermédiaire avant de fournir la réponse finale. Elle consiste à demander au modèle de « raisonner étape par étape » ou de développer son raisonnement de façon progressive, ce qui améliore ses capacités de raisonnement logique et lui permet de résoudre des problèmes nécessitant plusieurs étapes, comme les problèmes arithmétiques [1][2].  \n\nCette technique a été proposée en 2022 par des chercheurs de Google ; elle privilégie une approche détaillée où les étapes sont décrites une à une par le modèle, ce qui a montré son efficacité sur la plupart des tâches complexes, même si elle peut entraîner une verbosité accrue et une surcharge de calcul [3].",
+  "status": "ok",
+  "seconds": 0.78,
+  "usage": {
+   "llm_calls": 1,
+   "input_tokens": 1209,
+   "output_tokens": 307
+  },
+  "sources": [
+   {
+    "type": "document",
+    "label": "04_ingenierie_de_prompt.pdf, p. 2"
+   },
+   {
+    "type": "document",
+    "label": "01_grand_modele_de_langage.pdf, p. 9"
+   }
+  ],
+  "agents": [
+   "documents"
+  ],
+  "best_score": 0.885,
+  "fact_score": 1.0,
+  "refused": false,
+  "correct": true,
+  "id": "A7",
+  "subset": "docs_only",
+  "config": "rag_classique",
+  "category": "document",
+  "question": "En quoi consiste la technique de la chaîne de pensée (chain-of-thought) ?",
+  "answerable": true
+ },
+ "docs_only|A8|rag_classique": {
+  "answer": "**Principales limites ou risques des grands modèles de langage (LLM) :**\n\n1. **Hallucinations** – Les LLM peuvent générer des affirmations fausses ou non justifiées par leurs données d’entraînement ; on parle alors d’« hallucination »[3].  \n2. **Biais sociaux** – Ils peuvent reproduire ou amplifier des biais présents dans les données d’apprentissage, notamment des biais sexistes qui conduisent à des réponses favorisant un sexe au détriment de l’autre[3].  \n3. **Sur‑adaptation (overfitting)** – En raison de la taille massive des corpus d’entraînement, les modèles risquent de suradapter leurs paramètres aux données d’apprentissage, ce qui complique leur évaluation fiable[5].  \n4. **Difficultés d’évaluation** – La présence accidentelle de parties d’un jeu de test dans les données d’entraînement rend l’évaluation de la perplexité et des performances du modèle difficile et peut masquer les limites réelles du modèle[5].",
+  "status": "ok",
+  "seconds": 0.74,
+  "usage": {
+   "llm_calls": 1,
+   "input_tokens": 1086,
+   "output_tokens": 373
+  },
+  "sources": [
+   {
+    "type": "document",
+    "label": "01_grand_modele_de_langage.pdf, p. 6"
+   },
+   {
+    "type": "document",
+    "label": "01_grand_modele_de_langage.pdf, p. 9"
+   }
+  ],
+  "agents": [
+   "documents"
+  ],
+  "best_score": 0.874,
+  "fact_score": 1.0,
+  "refused": false,
+  "correct": true,
+  "id": "A8",
+  "subset": "docs_only",
+  "config": "rag_classique",
+  "category": "document",
+  "question": "Quelles sont les principales limites ou risques des grands modèles de langage ?",
+  "answerable": true
+ },
+ "docs_only|A9|rag_classique": {
+  "answer": "**Comparaison entre le prompting few‑shot et la chaîne de pensée**\n\n| Aspect | Prompting few‑shot | Chaîne de pensée (Chain‑of‑Thought) |\n|--------|-------------------|--------------------------------------|\n| Principe | Le prompt inclut quelques exemples de questions / réponses afin que le modèle « apprenne » à partir de ces démonstrations (apprentissage en quelques coups). <br>Exemple : « maison → house, chat → cat, chien → … » [4] | Le prompt incite le modèle à raisonner « pas à pas » avant de donner la réponse finale, en produisant une chaîne de raisonnement explicite. <br>Exemple : « Réfléchissons étape par étape » ou « Let’s think step‑by‑step » [1][3] |\n| Objectif | Fournir un cadre d’apprentissage par analogie ; le modèle reproduit le schéma des exemples. | Améliorer les capacités de raisonnement logique et multi‑étapes du modèle en le forçant à expliciter son processus de pensée. |\n| Mise en œuvre | Inclusion d’exemples illustratifs dans le prompt (few‑shot learning). | Ajout d’une consigne explicite (« Let’s think step‑by‑step ») ou d’un format qui demande une réflexion progressive. [1][3] |\n| Effet sur les performances | Permet au modèle de généraliser à partir de peu d’exemples, mais ne garantit pas nécessairement un raisonnement détaillé. | Augmente la précision sur les tâches nécessitant plusieurs étapes de raisonnement (arithmétique, logique). [3] |\n\n**Possibilité de les combiner**\n\nLe corpus fourni ne contient pas d’information explicite indiquant si le prompting few‑shot et la chaîne de pensée peuvent être combinés, ni de description d’une méthode qui les associe.  \n> *Je ne dispose pas d'informations suffisantes dans le corpus pour répondre à cette partie de la question.*",
+  "status": "insufficient",
+  "seconds": 1.71,
+  "usage": {
+   "llm_calls": 1,
+   "input_tokens": 1261,
+   "output_tokens": 820
+  },
+  "sources": [
+   {
+    "type": "document",
+    "label": "04_ingenierie_de_prompt.pdf, p. 3"
+   },
+   {
+    "type": "document",
+    "label": "04_ingenierie_de_prompt.pdf, p. 2"
+   },
+   {
+    "type": "document",
+    "label": "04_ingenierie_de_prompt.pdf, p. 1"
+   }
+  ],
+  "agents": [
+   "documents"
+  ],
+  "best_score": 0.861,
+  "fact_score": 1.0,
+  "refused": true,
+  "correct": false,
+  "id": "A9",
+  "subset": "docs_only",
+  "config": "rag_classique",
+  "category": "document_complexe",
+  "question": "Compare le prompting few-shot et la chaîne de pensée : en quoi diffèrent-ils et peut-on les combiner ?",
+  "answerable": true
+ },
+ "docs_only|A1|agentic_docs": {
+  "answer": "**Définition d’un grand modèle de langage (LLM)**  \n\n- **Nature du modèle** : Il s’agit d’un modèle de langage qui possède un **nombre élevé de paramètres** ; on l’appelle également *large language model* (LLM) ou modèle de langue de grande taille[D1].  \n\n- **Technologie sous‑jacente** : Ce type de modèle repose sur **des réseaux de neurones profonds** entraînés en **apprentissage autosupervisé** à partir d’une **vaste quantité de textes**[D2].  \n\n- **Historique et usages** : Les LLM sont apparus vers **2017**. Ils sont notamment employés pour la mise en œuvre d’**agents conversationnels** et constituent le **socle technique des moteurs de recherche génératifs**, qui produisent directement des réponses en langage naturel à partir de multiples sources plutôt que d’afficher une simple liste de liens[D2].  \n\nEn résumé, un grand modèle de langage est un modèle de traitement du langage naturel très paramétré, basé sur des architectures de réseaux de neurones profonds entraînées de façon autosupervisée sur d’importants corpus textuels, et utilisé notamment pour les agents conversationnels et les systèmes de recherche générative.[D1][D2]",
+  "status": "ok",
+  "seconds": 1.82,
+  "usage": {
+   "llm_calls": 3,
+   "input_tokens": 3341,
+   "output_tokens": 579,
+   "by_role": {
+    "orchestrateur_plan": {
+     "calls": 1,
+     "input_tokens": 876,
+     "output_tokens": 105
+    },
+    "orchestrateur_synthese": {
+     "calls": 1,
+     "input_tokens": 1153,
+     "output_tokens": 388
+    },
+    "verificateur": {
+     "calls": 1,
+     "input_tokens": 1312,
+     "output_tokens": 86
+    }
+   }
+  },
+  "sources": [
+   {
+    "id": "D1",
+    "type": "document",
+    "label": "01_grand_modele_de_langage.pdf, p. 1",
+    "score": 0.941
+   },
+   {
+    "id": "D2",
+    "type": "document",
+    "label": "01_grand_modele_de_langage.pdf, p. 1",
+    "score": 0.912
+   }
+  ],
+  "agents": [
+   "documents"
+  ],
+  "rounds": 1,
+  "verification": "valide",
+  "revised": false,
+  "trace": [
+   {
+    "t": 0.0,
+    "node": "guardrail",
+    "type": "observation",
+    "content": "Question acceptée"
+   },
+   {
+    "t": 0.51,
+    "node": "orchestrateur",
+    "type": "decision",
+    "content": "Périmètre : in_scope. La question porte sur la définition d'un grand modèle de langage, un concept couvert par l'agent Documents. Délégation : documents ← « grand modèle de langage définition »"
+   },
+   {
+    "t": 0.57,
+    "node": "documents",
+    "type": "action",
+    "content": "search_documents(« grand modèle de langage définition | Qu'est-ce qu'un grand modèle de langage ? »)"
+   },
+   {
+    "t": 0.57,
+    "node": "documents",
+    "type": "observation",
+    "content": "5 extraits, meilleur score 0.94 (seuil 0.80) → pertinent"
+   },
+   {
+    "t": 0.57,
+    "node": "documents",
+    "type": "observation",
+    "content": "Agent documents terminé : ok (5 élément(s))"
+   },
+   {
+    "t": 0.57,
+    "node": "orchestrateur",
+    "type": "decision",
+    "content": "Résultats suffisants → synthèse"
+   },
+   {
+    "t": 1.33,
+    "node": "synthese",
+    "type": "action",
+    "content": "Réponse rédigée à partir de 5 sources"
+   },
+   {
+    "t": 1.81,
+    "node": "verificateur",
+    "type": "decision",
+    "content": "Réponse validée"
+   },
+   {
+    "t": 1.81,
+    "node": "finalisation",
+    "type": "observation",
+    "content": "Statut : ok · 2 source(s) citée(s)"
+   }
+  ],
+  "fact_score": 1.0,
+  "refused": false,
+  "correct": true,
+  "id": "A1",
+  "subset": "docs_only",
+  "config": "agentic_docs",
+  "category": "document",
+  "question": "Qu'est-ce qu'un grand modèle de langage ?",
+  "answerable": true
+ },
+ "docs_only|A2|agentic_docs": {
+  "answer": "**Principe de la génération à enrichissement contextuel (RAG)**  \n\n| Aspect | Description | Source(s) |\n|--------|-------------|-----------|\n| **Définition** | Le RAG (retrieval‑augmented generation) est une technique qui optimise les réponses d’un grand modèle de langage (LLM) en lui permettant d’exploiter des ressources de données supplémentaires au moment de l’inférence, sans nécessiter de ré‑entraînement du modèle. | [D1] |\n| **Mécanisme de base** | 1. **Mécanisme de récupération d’informations** : le LLM est couplé à un composant de recherche qui interroge une base de connaissances externe afin de récupérer les passages les plus pertinents par rapport à la requête. 2. **Augmentation du prompt** : les extraits récupérés sont insérés dans l’invite présentée au modèle, qui combine alors ses connaissances internes avec ces nouvelles informations pour générer sa réponse. | [D2] |\n| **Caractéristique technique** | Dans la plupart des implémentations classiques, la récupération repose sur la similarité vectorielle entre la requête et les documents stockés, ce qui permet de sélectionner rapidement les fragments les plus proches du sens recherché. | [D3] |\n| **Processus en deux étapes** | 1. **Phase de récupération** : recherche et sélection d’un ou plusieurs documents/extraits pertinents dans la base externe. 2. **Phase générative** : le LLM synthétise une réponse en s’appuyant sur l’invite enrichie et sur sa représentation interne des données d’entraînement. | [D2] |\n| **Avantages principaux** | - **Mise à jour dynamique** : lorsqu’une nouvelle information devient disponible, il suffit d’enrichir la base de connaissances externe plutôt que de ré‑entraîner le modèle. <br>- **Gestion d’informations propriétaires ou dynamiques** : le RAG permet d’intégrer des données qui n’étaient pas présentes lors de la phase de formation initiale. <br>- **Apprentissage few‑shot** : le modèle peut utiliser un petit nombre d’exemples récupérés automatiquement pour guider sa génération, améliorant ainsi la précision et la pertinence de la réponse. | [D2][D5] |\n| **Cas d’usage typiques** | - Accès via un chatbot aux données internes d’une entreprise. <br>- Diffusion d’informations vérifiées provenant exclusivement de sources fiables. <br>- Génération de FAQ dynamiques ou réponses personnalisées dans des chatbots d’administration ou de service client. | [D1][D3] |\n| **Variantes** | **GraphRAG** : extension du RAG qui, au lieu de se limiter à la similarité vectorielle, construit un graphe de connaissances à partir du LLM. Ce graphe relie des fragments d’information disparates, permettant une compréhension plus holistique des concepts. | [D3] |\n\n**Synthèse**  \nLe RAG consiste à **combiner la récupération d’informations externes pertinentes avec la génération de texte du LLM**. Le modèle interroge une base de connaissances (souvent via la similarité vectorielle), intègre les résultats dans le prompt, puis produit une réponse enrichie, plus actuelle et plus précise, sans devoir être ré‑entraîné. Cette approche facilite la mise à jour continue des connaissances et l’intégration de données propriétaires ou dynamiques.  \n\n*Toutes les affirmations sont directement tirées des documents D1 à D5.*",
+  "status": "ok",
+  "seconds": 6.05,
+  "usage": {
+   "llm_calls": 5,
+   "input_tokens": 7907,
+   "output_tokens": 2900,
+   "by_role": {
+    "orchestrateur_plan": {
+     "calls": 1,
+     "input_tokens": 883,
+     "output_tokens": 112
+    },
+    "orchestrateur_synthese": {
+     "calls": 1,
+     "input_tokens": 1215,
+     "output_tokens": 969
+    },
+    "verificateur": {
+     "calls": 2,
+     "input_tokens": 3640,
+     "output_tokens": 793
+    },
+    "orchestrateur_correction": {
+     "calls": 1,
+     "input_tokens": 2169,
+     "output_tokens": 1026
+    }
+   }
+  },
+  "sources": [
+   {
+    "id": "D1",
+    "type": "document",
+    "label": "02_generation_enrichissement_contextuel_rag.pdf, p. 1",
+    "score": 0.927
+   },
+   {
+    "id": "D2",
+    "type": "document",
+    "label": "02_generation_enrichissement_contextuel_rag.pdf, p. 2",
+    "score": 0.88
+   },
+   {
+    "id": "D3",
+    "type": "document",
+    "label": "04_ingenierie_de_prompt.pdf, p. 5",
+    "score": 0.863
+   },
+   {
+    "id": "D5",
+    "type": "document",
+    "label": "04_ingenierie_de_prompt.pdf, p. 4",
+    "score": 0.852
+   }
+  ],
+  "agents": [
+   "documents"
+  ],
+  "rounds": 1,
+  "verification": "valide",
+  "revised": true,
+  "trace": [
+   {
+    "t": 0.0,
+    "node": "guardrail",
+    "type": "observation",
+    "content": "Question acceptée"
+   },
+   {
+    "t": 0.51,
+    "node": "orchestrateur",
+    "type": "decision",
+    "content": "Périmètre : in_scope. La question porte sur le concept de RAG, qui est couvert par l’agent Documents. Délégation : documents ← « principe de la génération à enrichissement contextuel (RAG) »"
+   },
+   {
+    "t": 0.57,
+    "node": "documents",
+    "type": "action",
+    "content": "search_documents(« principe de la génération à enrichissement contextuel (RAG) | Quel est le principe de la génération à enrichissement contextuel (RAG) ? »)"
+   },
+   {
+    "t": 0.57,
+    "node": "documents",
+    "type": "observation",
+    "content": "5 extraits, meilleur score 0.93 (seuil 0.80) → pertinent"
+   },
+   {
+    "t": 0.57,
+    "node": "documents",
+    "type": "observation",
+    "content": "Agent documents terminé : ok (5 élément(s))"
+   },
+   {
+    "t": 0.57,
+    "node": "orchestrateur",
+    "type": "decision",
+    "content": "Résultats suffisants → synthèse"
+   },
+   {
+    "t": 2.14,
+    "node": "synthese",
+    "type": "action",
+    "content": "Réponse rédigée à partir de 5 sources"
+   },
+   {
+    "t": 3.2,
+    "node": "verificateur",
+    "type": "decision",
+    "content": "À corriger : La réponse est globalement fidèle aux sources et bien structurée. Cependant, l'affirmation dans la section 2 précisant que le moteur de recherche est \"vectoriel\" n'est pas étayée par les sources fournies (les sources mentionnent la similarité vectorielle comme une caractéristique des approches RAG classiques dans [D3], mais ne définissent pas explicitement le mécanisme de récupération comme étant vectoriel dans [D2]). Il est préférable de rester plus général ou de citer [D3] pour ce détail spécifique. De plus, la mention de l'apprentissage few-shot dans [D5] est absente de la réponse, ce qui est acceptable car la question porte sur le principe général, mais il faut s'assurer que les détails techniques cités sont strictement sourcés."
+   },
+   {
+    "t": 4.79,
+    "node": "synthese",
+    "type": "action",
+    "content": "Réponse corrigée à partir de 5 sources"
+   },
+   {
+    "t": 6.05,
+    "node": "verificateur",
+    "type": "decision",
+    "content": "Réponse validée"
+   },
+   {
+    "t": 6.05,
+    "node": "finalisation",
+    "type": "observation",
+    "content": "Statut : ok · 4 source(s) citée(s)"
+   }
+  ],
+  "fact_score": 1.0,
+  "refused": false,
+  "correct": true,
+  "id": "A2",
+  "subset": "docs_only",
+  "config": "agentic_docs",
+  "category": "document",
+  "question": "Quel est le principe de la génération à enrichissement contextuel (RAG) ?",
+  "answerable": true
+ },
+ "docs_only|A3|agentic_docs": {
+  "answer": "**Problème que la génération augmentée par récupération (RAG) cherche à réduire**\n\n| Aspect du problème | Explication | Source |\n|--------------------|-------------|--------|\n| **Limitation du LLM à son corpus d’entraînement initial** | Les grands modèles de langage ne peuvent répondre qu’avec les connaissances qu’ils ont apprises lors de leur phase d’entraînement, ce qui les rend incapables d’intégrer des informations nouvelles ou spécifiques qui ne figuraient pas dans ce corpus. | [D1] |\n| **Obsolescence des réponses** | Lorsque de nouvelles informations apparaissent, le modèle doit être ré‑entraîné pour les prendre en compte. La RAG évite ce ré‑entraînement en permettant d’ajouter une base de connaissances externe mise à jour, que le modèle interroge au moment de la génération. | [D4] |\n| **Manque de précision et de fiabilité** | En récupérant des documents pertinents au moment de la requête et en les combinant avec ses connaissances internes, le LLM peut produire des réponses plus précises et plus fiables que lorsqu’il se base uniquement sur son entraînement initial. | [D1] |\n| **Nécessité d’accéder à des données supplémentaires sans ré‑entraînement** | La RAG permet aux LLM d’exploiter des ressources de données additionnelles (documents, bases de connaissances) au moment de la génération, ce qui améliore la qualité des réponses sans devoir ré‑entraîner le modèle. | [D1] |\n\n**Synthèse**  \nLa génération augmentée par récupération vise principalement à réduire la contrainte selon laquelle les LLM ne peuvent exploiter que les connaissances figées de leur jeu d’entraînement. En intégrant un mécanisme de récupération d’informations externes, la RAG rend les réponses plus à jour, plus précises et plus fiables, tout en éliminant le besoin de ré‑entraînement du modèle lorsqu’il faut incorporer de nouvelles données. (Sources : [D1], [D4])\n\n> ⚠️ Vérification : certaines affirmations n'ont pas pu être confirmées par les sources : Manque de précision et de fiabilité : L'affirmation que le LLM seul souffre d'un 'manque de fiabilité' n'est pas explicitement étayée. Les sources disent que le RAG permet d'améliorer la qualité et d'utiliser des sources fiables, mais ne qualifient pas les réponses du LLM seul de 'non fiables'.",
+  "status": "ok",
+  "seconds": 11.91,
+  "usage": {
+   "llm_calls": 5,
+   "input_tokens": 6637,
+   "output_tokens": 1801,
+   "by_role": {
+    "orchestrateur_plan": {
+     "calls": 1,
+     "input_tokens": 883,
+     "output_tokens": 140
+    },
+    "orchestrateur_synthese": {
+     "calls": 1,
+     "input_tokens": 1159,
+     "output_tokens": 546
+    },
+    "verificateur": {
+     "calls": 2,
+     "input_tokens": 2896,
+     "output_tokens": 600
+    },
+    "orchestrateur_correction": {
+     "calls": 1,
+     "input_tokens": 1699,
+     "output_tokens": 515
+    }
+   }
+  },
+  "sources": [
+   {
+    "id": "D1",
+    "type": "document",
+    "label": "02_generation_enrichissement_contextuel_rag.pdf, p. 1",
+    "score": 0.87
+   },
+   {
+    "id": "D4",
+    "type": "document",
+    "label": "02_generation_enrichissement_contextuel_rag.pdf, p. 2",
+    "score": 0.85
+   }
+  ],
+  "agents": [
+   "documents"
+  ],
+  "rounds": 1,
+  "verification": "a_corriger",
+  "revised": true,
+  "trace": [
+   {
+    "t": 0.0,
+    "node": "guardrail",
+    "type": "observation",
+    "content": "Question acceptée"
+   },
+   {
+    "t": 0.4,
+    "node": "orchestrateur",
+    "type": "decision",
+    "content": "Périmètre : in_scope. La question porte sur un concept de RAG, donc l’agent Documents est nécessaire pour fournir la définition et les objectifs de RAG. Délégation : documents ← « problème des LLM que la génération augmentée par récupération cherche à réduire »"
+   },
+   {
+    "t": 0.47,
+    "node": "documents",
+    "type": "action",
+    "content": "search_documents(« problème des LLM que la génération augmentée par récupération cherche à réduire | Quel problème des LLM la génération augmentée par récupération cherche-t-elle à réduire ? »)"
+   },
+   {
+    "t": 0.47,
+    "node": "documents",
+    "type": "observation",
+    "content": "5 extraits, meilleur score 0.87 (seuil 0.80) → pertinent"
+   },
+   {
+    "t": 0.47,
+    "node": "documents",
+    "type": "observation",
+    "content": "Agent documents terminé : ok (5 élément(s))"
+   },
+   {
+    "t": 0.47,
+    "node": "orchestrateur",
+    "type": "decision",
+    "content": "Résultats suffisants → synthèse"
+   },
+   {
+    "t": 1.45,
+    "node": "synthese",
+    "type": "action",
+    "content": "Réponse rédigée à partir de 5 sources"
+   },
+   {
+    "t": 6.44,
+    "node": "verificateur",
+    "type": "decision",
+    "content": "À corriger : La réponse est globalement fidèle aux sources pour les points principaux (accès à des données externes sans réentraînement, mise à jour des connaissances). Cependant, elle introduit une affirmation non étayée par les sources fournies : le terme « hallucinations » et l'affirmation que le RAG réduit spécifiquement l'inexactitude/hallucination ne sont pas présents dans les extraits [D1]-[D5]. Les sources parlent d'amélioration de la qualité, de précision et de fiabilité, mais ne mentionnent pas explicitement la réduction des hallucinations. Il faut retirer cette mention ou la nuancer en disant que cela améliore la fiabilité, sans utiliser le terme technique non sourcé."
+   },
+   {
+    "t": 7.66,
+    "node": "synthese",
+    "type": "action",
+    "content": "Réponse corrigée à partir de 5 sources"
+   },
+   {
+    "t": 11.91,
+    "node": "verificateur",
+    "type": "decision",
+    "content": "À corriger : La réponse est globalement fidèle aux sources, mais contient une affirmation non étayée dans la ligne 'Manque de précision et de fiabilité'. Les sources [D1] et [D2] mentionnent l'amélioration de la qualité, la précision et l'accès à des sources fiables, mais n'affirment pas explicitement que le LLM seul produit des réponses 'moins fiables' ou qu'il y a un 'manque de fiabilité' inhérent au LLM sans RAG. Il est préférable de reformuler pour rester strictement dans le cadre des sources (ex: 'permet d'améliorer la qualité et la précision en s'appuyant sur des sources fiables'). De plus, la ligne 'Limitation du LLM à son corpus d’entraînement' est une inférence logique correcte mais la source [D1] parle d'exploiter des ressources 'supplémentaires' et [D4] de données 'au-delà de leur ensemble d'apprentissage initial', ce qui sous-entend la limitation sans l'énoncer comme un problème de 'corpus figé' de manière aussi directe. Cependant, c'est acceptable. Le point principal à corriger est l'ajout du terme 'fiabilité' qui n'est pas directement lié au problème du LLM seul dans les sources, mais plutôt à la capacité du RAG à utiliser des sources fiables."
+   },
+   {
+    "t": 11.91,
+    "node": "finalisation",
+    "type": "observation",
+    "content": "Statut : ok · 2 source(s) citée(s)"
+   }
+  ],
+  "fact_score": 1.0,
+  "refused": false,
+  "correct": true,
+  "id": "A3",
+  "subset": "docs_only",
+  "config": "agentic_docs",
+  "category": "document",
+  "question": "Quel problème des LLM la génération augmentée par récupération cherche-t-elle à réduire ?",
+  "answerable": true
+ },
+ "docs_only|A4|agentic_docs": {
+  "answer": "Le mécanisme central de l’architecture transformeur est le **mécanisme d’attention (self‑attention)**, qui permet de pondérer les relations entre les différents éléments d’une séquence sans recourir à la récurrence.  \n\n- Le transformeur est décrit comme une « architecture auto‑attentive » introduite en 2017 et utilisée comme base des grands modèles de langage [D1].  \n- Les travaux qui ont introduit le transformeur ont montré que les mécanismes d’attention étaient suffisamment puissants pour se suffire à eux‑mêmes, éliminant ainsi le besoin de réseaux récurrents (RNN) [D2].  \n- L’introduction du transformeur en 2017 par Vaswani et al. repose précisément sur un mécanisme d’attention qui traite les éléments d’une séquence sans récurrence, facilitant ainsi la parallélisation [D4].  \n\nAinsi, l’attention (et plus précisément l’auto‑attention) constitue le cœur de l’architecture du transformeur.",
+  "status": "ok",
+  "seconds": 21.1,
+  "usage": {
+   "llm_calls": 3,
+   "input_tokens": 3306,
+   "output_tokens": 537,
+   "by_role": {
+    "orchestrateur_plan": {
+     "calls": 1,
+     "input_tokens": 879,
+     "output_tokens": 127
+    },
+    "orchestrateur_synthese": {
+     "calls": 1,
+     "input_tokens": 1150,
+     "output_tokens": 315
+    },
+    "verificateur": {
+     "calls": 1,
+     "input_tokens": 1277,
+     "output_tokens": 95
+    }
+   }
+  },
+  "sources": [
+   {
+    "id": "D1",
+    "type": "document",
+    "label": "03_transformeur.pdf, p. 1",
+    "score": 0.874
+   },
+   {
+    "id": "D2",
+    "type": "document",
+    "label": "03_transformeur.pdf, p. 2",
+    "score": 0.849
+   },
+   {
+    "id": "D4",
+    "type": "document",
+    "label": "01_grand_modele_de_langage.pdf, p. 1",
+    "score": 0.846
+   }
+  ],
+  "agents": [
+   "documents"
+  ],
+  "rounds": 1,
+  "verification": "valide",
+  "revised": false,
+  "trace": [
+   {
+    "t": 0.0,
+    "node": "guardrail",
+    "type": "observation",
+    "content": "Question acceptée"
+   },
+   {
+    "t": 0.42,
+    "node": "orchestrateur",
+    "type": "decision",
+    "content": "Périmètre : in_scope. La question porte sur un concept clé de l'architecture transformeur, donc l'agent Documents est le seul nécessaire. Délégation : documents ← « mécanisme central de l'architecture transformeur »"
+   },
+   {
+    "t": 0.48,
+    "node": "documents",
+    "type": "action",
+    "content": "search_documents(« mécanisme central de l'architecture transformeur | Quel mécanisme est au cœur de l'architecture transformeur ? »)"
+   },
+   {
+    "t": 0.48,
+    "node": "documents",
+    "type": "observation",
+    "content": "5 extraits, meilleur score 0.87 (seuil 0.80) → pertinent"
+   },
+   {
+    "t": 0.48,
+    "node": "documents",
+    "type": "observation",
+    "content": "Agent documents terminé : ok (5 élément(s))"
+   },
+   {
+    "t": 0.48,
+    "node": "orchestrateur",
+    "type": "decision",
+    "content": "Résultats suffisants → synthèse"
+   },
+   {
+    "t": 1.12,
+    "node": "synthese",
+    "type": "action",
+    "content": "Réponse rédigée à partir de 5 sources"
+   },
+   {
+    "t": 21.09,
+    "node": "verificateur",
+    "type": "decision",
+    "content": "Réponse validée"
+   },
+   {
+    "t": 21.09,
+    "node": "finalisation",
+    "type": "observation",
+    "content": "Statut : ok · 3 source(s) citée(s)"
+   }
+  ],
+  "fact_score": 1.0,
+  "refused": false,
+  "correct": true,
+  "id": "A4",
+  "subset": "docs_only",
+  "config": "agentic_docs",
+  "category": "document",
+  "question": "Quel mécanisme est au cœur de l'architecture transformeur ?",
+  "answerable": true
+ },
+ "docs_only|A5|agentic_docs": {
+  "answer": "L’architecture transformeur a été proposée en **2017** dans l’article scientifique intitulé **« Attention Is All You Need »** de Ashish Vaswani et ses co‑auteurs[D1][D4].",
+  "status": "ok",
+  "seconds": 1.63,
+  "usage": {
+   "llm_calls": 3,
+   "input_tokens": 3475,
+   "output_tokens": 449,
+   "by_role": {
+    "orchestrateur_plan": {
+     "calls": 1,
+     "input_tokens": 884,
+     "output_tokens": 121
+    },
+    "orchestrateur_synthese": {
+     "calls": 1,
+     "input_tokens": 1308,
+     "output_tokens": 216
+    },
+    "verificateur": {
+     "calls": 1,
+     "input_tokens": 1283,
+     "output_tokens": 112
+    }
+   }
+  },
+  "sources": [
+   {
+    "id": "D1",
+    "type": "document",
+    "label": "03_transformeur.pdf, p. 1",
+    "score": 0.885
+   },
+   {
+    "id": "D4",
+    "type": "document",
+    "label": "01_grand_modele_de_langage.pdf, p. 1",
+    "score": 0.844
+   }
+  ],
+  "agents": [
+   "documents"
+  ],
+  "rounds": 1,
+  "verification": "valide",
+  "revised": false,
+  "trace": [
+   {
+    "t": 0.0,
+    "node": "guardrail",
+    "type": "observation",
+    "content": "Question acceptée"
+   },
+   {
+    "t": 0.39,
+    "node": "orchestrateur",
+    "type": "decision",
+    "content": "Périmètre : in_scope. La question porte sur l’historique de l’architecture transformeur, un sujet couvert par l’agent Documents. Délégation : documents ← « architecture transformeur proposée année article »"
+   },
+   {
+    "t": 0.46,
+    "node": "documents",
+    "type": "action",
+    "content": "search_documents(« architecture transformeur proposée année article | En quelle année et dans quel article l'architecture transformeur a-t-elle été proposée ? »)"
+   },
+   {
+    "t": 0.46,
+    "node": "documents",
+    "type": "observation",
+    "content": "5 extraits, meilleur score 0.88 (seuil 0.80) → pertinent"
+   },
+   {
+    "t": 0.46,
+    "node": "documents",
+    "type": "observation",
+    "content": "Agent documents terminé : ok (5 élément(s))"
+   },
+   {
+    "t": 0.46,
+    "node": "orchestrateur",
+    "type": "decision",
+    "content": "Résultats suffisants → synthèse"
+   },
+   {
+    "t": 0.97,
+    "node": "synthese",
+    "type": "action",
+    "content": "Réponse rédigée à partir de 5 sources"
+   },
+   {
+    "t": 1.62,
+    "node": "verificateur",
+    "type": "decision",
+    "content": "Réponse validée"
+   },
+   {
+    "t": 1.63,
+    "node": "finalisation",
+    "type": "observation",
+    "content": "Statut : ok · 2 source(s) citée(s)"
+   }
+  ],
+  "fact_score": 1.0,
+  "refused": false,
+  "correct": true,
+  "id": "A5",
+  "subset": "docs_only",
+  "config": "agentic_docs",
+  "category": "document",
+  "question": "En quelle année et dans quel article l'architecture transformeur a-t-elle été proposée ?",
+  "answerable": true
+ },
+ "docs_only|A6|agentic_docs": {
+  "answer": "**Prompting few‑shot (ou apprentissage en quelques coups)**  \n\nLe *prompting few‑shot* consiste à inclure, directement dans le prompt, un petit nombre d’exemples illustrant la tâche attendue.  \nCes exemples servent de « démonstrations » que le modèle utilise pour inférer le schéma ou le style recherché, puis générer la réponse appropriée pour le nouveau cas présenté.  \n\n- **Définition dans le contexte de l’ingénierie de prompt** : un prompt peut contenir quelques paires d’entrée‑sortie (ex. : « maison → house, chat → cat, chien → »), afin que le modèle apprenne la correspondance à partir de ces quelques exemples ; cette approche est appelée *apprentissage en quelques coups* ou *few‑shot learning* [D2].  \n- **Utilisation dans les systèmes RAG** : le modèle récupère automatiquement un petit nombre d’exemples pertinents depuis une base de données et les intègre dans le prompt. Ainsi, le modèle combine ses connaissances internes avec les informations récupérées pour produire une réponse plus précise [D5].\n\nEn résumé, le prompting few‑shot est une technique d’ingénierie de prompt où l’on fournit au modèle un nombre limité d’exemples afin de guider son comportement sur la tâche demandée.",
+  "status": "ok",
+  "seconds": 2.82,
+  "usage": {
+   "llm_calls": 3,
+   "input_tokens": 3263,
+   "output_tokens": 648,
+   "by_role": {
+    "orchestrateur_plan": {
+     "calls": 1,
+     "input_tokens": 875,
+     "output_tokens": 105
+    },
+    "orchestrateur_synthese": {
+     "calls": 1,
+     "input_tokens": 1103,
+     "output_tokens": 462
+    },
+    "verificateur": {
+     "calls": 1,
+     "input_tokens": 1285,
+     "output_tokens": 81
+    }
+   }
+  },
+  "sources": [
+   {
+    "id": "D2",
+    "type": "document",
+    "label": "04_ingenierie_de_prompt.pdf, p. 1",
+    "score": 0.839
+   },
+   {
+    "id": "D5",
+    "type": "document",
+    "label": "04_ingenierie_de_prompt.pdf, p. 4",
+    "score": 0.827
+   }
+  ],
+  "agents": [
+   "documents"
+  ],
+  "rounds": 1,
+  "verification": "valide",
+  "revised": false,
+  "trace": [
+   {
+    "t": 0.0,
+    "node": "guardrail",
+    "type": "observation",
+    "content": "Question acceptée"
+   },
+   {
+    "t": 0.3,
+    "node": "orchestrateur",
+    "type": "decision",
+    "content": "Périmètre : in_scope. La question porte sur un concept de prompt engineering, donc l'agent Documents est suffisant. Délégation : documents ← « prompting few-shot définition »"
+   },
+   {
+    "t": 0.36,
+    "node": "documents",
+    "type": "action",
+    "content": "search_documents(« prompting few-shot définition | Qu'est-ce que le prompting few-shot ? »)"
+   },
+   {
+    "t": 0.36,
+    "node": "documents",
+    "type": "observation",
+    "content": "5 extraits, meilleur score 0.84 (seuil 0.80) → pertinent"
+   },
+   {
+    "t": 0.36,
+    "node": "documents",
+    "type": "observation",
+    "content": "Agent documents terminé : ok (5 élément(s))"
+   },
+   {
+    "t": 0.36,
+    "node": "orchestrateur",
+    "type": "decision",
+    "content": "Résultats suffisants → synthèse"
+   },
+   {
+    "t": 1.19,
+    "node": "synthese",
+    "type": "action",
+    "content": "Réponse rédigée à partir de 5 sources"
+   },
+   {
+    "t": 2.82,
+    "node": "verificateur",
+    "type": "decision",
+    "content": "Réponse validée"
+   },
+   {
+    "t": 2.82,
+    "node": "finalisation",
+    "type": "observation",
+    "content": "Statut : ok · 2 source(s) citée(s)"
+   }
+  ],
+  "fact_score": 1.0,
+  "refused": false,
+  "correct": true,
+  "id": "A6",
+  "subset": "docs_only",
+  "config": "agentic_docs",
+  "category": "document",
+  "question": "Qu'est-ce que le prompting few-shot ?",
+  "answerable": true
+ },
+ "docs_only|A7|agentic_docs": {
+  "answer": "**Technique de la chaîne de pensée (Chain‑of‑Thought, CoT)**  \n\n1. **Principe de base**  \n   - La chaîne de pensée consiste à inciter le grand modèle de langage à résoudre un problème **« pas à pas »**, en explicitant chaque étape de raisonnement avant de fournir la réponse finale [D2].  \n   - Cette approche se traduit souvent par l’ajout dans le prompt d’instructions telles que *« raisonnons étape par étape »* ou *« chain of thought »* [D4].\n\n2. **Origine**  \n   - La méthode a été proposée en 2022 par des chercheurs de Google [D3].\n\n3. **Objectifs et effets**  \n   - **Amélioration du raisonnement** : en décomposant le problème, le modèle surmonte les difficultés liées aux tâches nécessitant une logique multi‑étapes (ex. problèmes arithmétiques) et montre de meilleures performances sur des tâches complexes [D2][D3].  \n   - **Verbositité accrue** : la production d’étapes intermédiaires augmente la longueur de la sortie, ce qui peut entraîner une surcharge de calcul [D3].\n\n4. **Mise en œuvre typique**  \n   - Le prompt inclut une consigne explicite (ex. *« raisonnons étape par étape »*) ou un exemple de raisonnement détaillé, poussant le modèle à générer un **texte séquentiel** où chaque sous‑question ou sous‑calcul est résolu avant la conclusion [D2][D4].\n\n5. **Limites**  \n   - La verbosité mentionnée peut entraîner une consommation énergétique et computationnelle plus importante, ce qui a motivé la recherche d’alternatives plus frugales (ex. la « chaîne d’esquisses », CoD) [D3].\n\nEn résumé, la chaîne de pensée est une technique d’ingénierie de prompt qui structure la réponse d’un LLM en une série d’étapes de raisonnement explicites, améliorant ainsi la capacité de résolution de problèmes complexes au prix d’une sortie plus longue et d’un coût computationnel accru. [D2][D3][D4]",
+  "status": "ok",
+  "seconds": 2.22,
+  "usage": {
+   "llm_calls": 3,
+   "input_tokens": 3816,
+   "output_tokens": 900,
+   "by_role": {
+    "orchestrateur_plan": {
+     "calls": 1,
+     "input_tokens": 883,
+     "output_tokens": 120
+    },
+    "orchestrateur_synthese": {
+     "calls": 1,
+     "input_tokens": 1279,
+     "output_tokens": 674
+    },
+    "verificateur": {
+     "calls": 1,
+     "input_tokens": 1654,
+     "output_tokens": 106
+    }
+   }
+  },
+  "sources": [
+   {
+    "id": "D2",
+    "type": "document",
+    "label": "04_ingenierie_de_prompt.pdf, p. 2",
+    "score": 0.885
+   },
+   {
+    "id": "D4",
+    "type": "document",
+    "label": "01_grand_modele_de_langage.pdf, p. 9",
+    "score": 0.862
+   },
+   {
+    "id": "D3",
+    "type": "document",
+    "label": "04_ingenierie_de_prompt.pdf, p. 2",
+    "score": 0.87
+   }
+  ],
+  "agents": [
+   "documents"
+  ],
+  "rounds": 1,
+  "verification": "valide",
+  "revised": false,
+  "trace": [
+   {
+    "t": 0.0,
+    "node": "guardrail",
+    "type": "observation",
+    "content": "Question acceptée"
+   },
+   {
+    "t": 0.3,
+    "node": "orchestrateur",
+    "type": "decision",
+    "content": "Périmètre : in_scope. La question porte sur un concept de prompt engineering, donc l’agent Documents est le seul nécessaire. Délégation : documents ← « chaîne de pensée technique prompt engineering »"
+   },
+   {
+    "t": 0.37,
+    "node": "documents",
+    "type": "action",
+    "content": "search_documents(« chaîne de pensée technique prompt engineering | En quoi consiste la technique de la chaîne de pensée (chain-of-thought) ? »)"
+   },
+   {
+    "t": 0.37,
+    "node": "documents",
+    "type": "observation",
+    "content": "5 extraits, meilleur score 0.88 (seuil 0.80) → pertinent"
+   },
+   {
+    "t": 0.37,
+    "node": "documents",
+    "type": "observation",
+    "content": "Agent documents terminé : ok (5 élément(s))"
+   },
+   {
+    "t": 0.37,
+    "node": "orchestrateur",
+    "type": "decision",
+    "content": "Résultats suffisants → synthèse"
+   },
+   {
+    "t": 1.49,
+    "node": "synthese",
+    "type": "action",
+    "content": "Réponse rédigée à partir de 5 sources"
+   },
+   {
+    "t": 2.21,
+    "node": "verificateur",
+    "type": "decision",
+    "content": "Réponse validée"
+   },
+   {
+    "t": 2.22,
+    "node": "finalisation",
+    "type": "observation",
+    "content": "Statut : ok · 3 source(s) citée(s)"
+   }
+  ],
+  "fact_score": 1.0,
+  "refused": false,
+  "correct": true,
+  "id": "A7",
+  "subset": "docs_only",
+  "config": "agentic_docs",
+  "category": "document",
+  "question": "En quoi consiste la technique de la chaîne de pensée (chain-of-thought) ?",
+  "answerable": true
+ },
+ "docs_only|A8|agentic_docs": {
+  "answer": "**Principales limites ou risques des grands modèles de langage (LLM)**  \n\n| Catégorie | Description (appuyée par les sources) | Sources |\n|-----------|----------------------------------------|---------|\n| **Hallucinations** | Les LLM peuvent produire des affirmations fausses ou non justifiées par leurs données d’entraînement ; on parle alors d’« hallucination ». | [D3] |\n| **Biais sociaux et discriminatoires** | Les modèles peuvent reproduire ou amplifier des biais présents dans les données d’apprentissage (biais de genre, raciaux, culturels, etc.). Par exemple, les préjugés sexistes se manifestent lorsque le modèle associe systématiquement des rôles ou des caractéristiques à un sexe selon des stéréotypes traditionnels. | [D3] |\n| **Absence d’indication d’incertitude** | Par défaut, un LLM ne fournit pas d’indice de fiabilité ou de score de probabilité exploitable par l’utilisateur. Il peut ainsi générer un texte très confiant alors que les prédictions sous‑jacentes ont une faible probabilité, rendant difficile l’évaluation de la crédibilité de la réponse. | [D5] |\n| **Sensibilité à la taille et à la qualité des jeux de données** | - Le stock de données linguistiques de **haute qualité** disponible se situe entre **4,6 et 17 milliards de mots** ; ces données constituent une partie importante des corpus d’entraînement des LLM. <br>- Les « lois d’échelle » montrent que l’erreur de prédiction diminue lorsque l’on augmente la taille du modèle, la taille du jeu de données d’apprentissage et la quantité de calcul utilisée ; la performance du modèle dépend donc fortement de la **quantité** et de la **qualité** des données. <br>- Toute imperfection (biais, bruit, manque de représentativité) dans ces jeux de données peut se répercuter directement sur les sorties du modèle, constituant ainsi un risque. | [D4] |\n| **Complexité de la calibration** | Même si certains modèles (ex. GPT‑4) possèdent des scores de vraisemblance calibrés, ces informations ne sont souvent pas accessibles via les API, limitant la capacité des utilisateurs à mesurer la confiance réelle du modèle. | [D5] |\n\n### Synthèse\nLes grands modèles de langage offrent des performances impressionnantes, mais leurs limites majeures, telles que **les hallucinations**, **les biais sociétaux**, **l’absence d’indication d’incertitude**, **la dépendance à la taille et à la qualité des jeux de données** et **la difficulté d’accès aux scores de calibration**, doivent être prises en compte, notamment dans des contextes critiques (santé, juridique, décisionnel). Des mécanismes de contrôle, de filtrage et d’estimation d’incertitude sont donc indispensables pour atténuer ces risques.\n\n> ⚠️ Vérification : certaines affirmations n'ont pas pu être confirmées par les sources : Toute imperfection (biais, bruit, manque de représentativité) dans ces jeux de données peut se répercuter directement sur les sorties du modèle, constituant ainsi un risque. ; notamment dans des contextes critiques (santé, juridique, décisionnel)",
+  "status": "ok",
+  "seconds": 7.07,
+  "usage": {
+   "llm_calls": 5,
+   "input_tokens": 7972,
+   "output_tokens": 2618,
+   "by_role": {
+    "orchestrateur_plan": {
+     "calls": 1,
+     "input_tokens": 880,
+     "output_tokens": 108
+    },
+    "orchestrateur_synthese": {
+     "calls": 1,
+     "input_tokens": 1267,
+     "output_tokens": 792
+    },
+    "verificateur": {
+     "calls": 2,
+     "input_tokens": 3612,
+     "output_tokens": 637
+    },
+    "orchestrateur_correction": {
+     "calls": 1,
+     "input_tokens": 2213,
+     "output_tokens": 1081
+    }
+   }
+  },
+  "sources": [
+   {
+    "id": "D3",
+    "type": "document",
+    "label": "01_grand_modele_de_langage.pdf, p. 6",
+    "score": 0.883
+   },
+   {
+    "id": "D5",
+    "type": "document",
+    "label": "04_ingenierie_de_prompt.pdf, p. 3",
+    "score": 0.862
+   },
+   {
+    "id": "D4",
+    "type": "document",
+    "label": "01_grand_modele_de_langage.pdf, p. 5",
+    "score": 0.875
+   }
+  ],
+  "agents": [
+   "documents"
+  ],
+  "rounds": 1,
+  "verification": "a_corriger",
+  "revised": true,
+  "trace": [
+   {
+    "t": 0.0,
+    "node": "guardrail",
+    "type": "observation",
+    "content": "Question acceptée"
+   },
+   {
+    "t": 0.3,
+    "node": "orchestrateur",
+    "type": "decision",
+    "content": "Périmètre : in_scope. La question porte sur les limites et risques des grands modèles de langage, un sujet couvert par l’agent Documents. Délégation : documents ← « limites et risques des grands modèles de langage »"
+   },
+   {
+    "t": 0.36,
+    "node": "documents",
+    "type": "action",
+    "content": "search_documents(« limites et risques des grands modèles de langage | Quelles sont les principales limites ou risques des grands modèles de langage ? »)"
+   },
+   {
+    "t": 0.36,
+    "node": "documents",
+    "type": "observation",
+    "content": "5 extraits, meilleur score 0.89 (seuil 0.80) → pertinent"
+   },
+   {
+    "t": 0.36,
+    "node": "documents",
+    "type": "observation",
+    "content": "Agent documents terminé : ok (5 élément(s))"
+   },
+   {
+    "t": 0.36,
+    "node": "orchestrateur",
+    "type": "decision",
+    "content": "Résultats suffisants → synthèse"
+   },
+   {
+    "t": 1.65,
+    "node": "synthese",
+    "type": "action",
+    "content": "Réponse rédigée à partir de 5 sources"
+   },
+   {
+    "t": 3.76,
+    "node": "verificateur",
+    "type": "decision",
+    "content": "À corriger : La réponse est globalement fidèle aux sources pour les points d'incertitude, d'hallucination et de biais. Cependant, la section 'Dépendance à de très grands jeux de données' contient une erreur factuelle : elle attribue à [D4] l'affirmation que les LLM reposent sur des corpus de 4,6 à 17 milliards de mots. Or, [D4] indique que le stock de données linguistiques de *haute qualité* est de cette taille, ce qui est distinct de la taille totale des jeux de données d'entraînement des LLM (qui sont bien plus vastes, comme le suggère le contexte des 'lois d'échelle' et la définition de [D1]). De plus, l'argumentaire sur la 'dépendance' comme risque principal est une interprétation qui n'est pas directement étayée par [D4] qui décrit simplement une statistique et des lois d'échelle. Il faut corriger cette attribution et nuancer le lien avec les risques."
+   },
+   {
+    "t": 5.43,
+    "node": "synthese",
+    "type": "action",
+    "content": "Réponse corrigée à partir de 5 sources"
+   },
+   {
+    "t": 7.06,
+    "node": "verificateur",
+    "type": "decision",
+    "content": "À corriger : La réponse est globalement fidèle aux sources pour les points d'incertitude, d'hallucination et de biais. Cependant, la catégorie 'Sensibilité à la taille et à la qualité des jeux de données' contient une affirmation non étayée : le texte affirme que 'Toute imperfection (biais, bruit, manque de représentativité) dans ces jeux de données peut se répercuter directement sur les sorties du modèle, constituant ainsi un risque'. La source [D4] mentionne uniquement les lois d'échelle (réduction de l'erreur avec la taille/calcul) et la quantité de données disponibles, mais ne fait pas le lien explicite entre les imperfections des données et les risques de sortie (ce lien est fait dans [D3] pour les biais, mais pas pour le 'bruit' ou la 'représentativité' de manière générale). De plus, la synthèse mentionne des contextes critiques (santé, juridique) qui ne sont pas présents dans les sources fournies. Il faut retirer l'extrapolation sur les imperfections générales des données dans la ligne [D4] et les contextes critiques dans la synthèse."
+   },
+   {
+    "t": 7.06,
+    "node": "finalisation",
+    "type": "observation",
+    "content": "Statut : ok · 3 source(s) citée(s)"
+   }
+  ],
+  "fact_score": 1.0,
+  "refused": false,
+  "correct": true,
+  "id": "A8",
+  "subset": "docs_only",
+  "config": "agentic_docs",
+  "category": "document",
+  "question": "Quelles sont les principales limites ou risques des grands modèles de langage ?",
+  "answerable": true
+ },
+ "docs_only|A9|agentic_docs": {
+  "answer": "**1. Prompting few‑shot**  \n- Le *few‑shot* consiste à fournir dans le prompt quelques paires question / réponse afin que le modèle s’en inspire pour la tâche demandée (ex. : « maison → house, chat → cat, chien → »). Cette approche est qualifiée d’*apprentissage en quelques coups* (few‑shot learning) [D5].  \n- Les exemples peuvent contenir des détails de raisonnement ; la méthode initiale décrite dans le document incluait en effet des réponses « avec des détails de raisonnement » pour inciter le modèle à faire de même [D1].\n\n**2. Chaîne de pensée (Chain‑of‑Thought, CoT)**  \n- La chaîne de pensée incite le modèle à raisonner « pas à pas » avant de fournir la réponse finale. Elle peut être déclenchée simplement en ajoutant une consigne telle que *« Let’s think step‑by‑step »* (ou « Réfléchissons étape par étape ») [D1].  \n- Cette technique améliore les capacités de raisonnement sur des problèmes nécessitant plusieurs étapes, comme les problèmes arithmétiques [D2].  \n- Une variante allégée, la « chain of draft » (CoD), conserve une précision comparable tout en réduisant fortement le nombre de tokens consommés (≈ 7,6 % du coût de la CoT classique) [D3].\n\n**3. Principales différences**  \n\n| Aspect | Few‑shot | Chaîne de pensée |\n|--------|----------|-------------------|\n| **Objectif principal** | Transmettre le format, le style ou le schéma de la tâche via des exemples concrets. | Structurer le processus de raisonnement du modèle avant la réponse finale. |\n| **Mécanisme** | Le modèle apprend implicitement du *pattern* des exemples fournis (qui peuvent inclure ou non du raisonnement) [D5][D1]. | Le modèle génère explicitement des étapes de réflexion à partir d’une consigne générique (« Let’s think step‑by‑step ») [D1]. |\n| **Dépendance aux exemples** | Nécessite des exemples pertinents ; ceux‑ci peuvent contenir ou non du raisonnement détaillé [D1][D5]. | Peut fonctionner sans aucun exemple, uniquement grâce à la consigne de réflexion [D1]. |\n| **Coût computationnel** | Dépend du nombre d’exemples (tokens supplémentaires). | Consomme davantage de tokens avec la CoT classique ; la variante CoD réduit ce coût tout en maintenant la précision [D3]. |\n\n**4. Possibilité de combinaison**  \n- Les sources ne décrivent pas explicitement une méthode qui combine le few‑shot et la chaîne de pensée dans un même prompt [D1][D5].  \n- Elles ne signalent aucune incompatibilité entre les deux approches, mais aucune référence ne valide une pratique standard ou recommandée d’« few‑shot avec CoT intégré ».  \n- Ainsi, bien que l’on puisse imaginer intégrer une consigne de réflexion dans des exemples few‑shot, cette combinaison n’est pas documentée dans le corpus fourni.\n\n**5. Points d’attention**  \n- La CoT classique augmente la consommation de tokens ; la version « chain of draft » (CoD) permet de réduire ce coût tout en conservant la précision [D3].  \n- Le choix entre few‑shot, CoT ou une éventuelle combinaison (non documentée) dépend du compromis recherché entre **qualité du raisonnement**, **coût computationnel** et **disponibilité d’exemples pertinents**.  \n\n*Toutes les affirmations sont appuyées par les documents fournis : D5 pour le few‑shot, D1 et D2 pour la chaîne de pensée, D3 pour les considérations de coût et d’efficacité.*",
+  "status": "ok",
+  "seconds": 26.47,
+  "usage": {
+   "llm_calls": 5,
+   "input_tokens": 9598,
+   "output_tokens": 3331,
+   "by_role": {
+    "orchestrateur_plan": {
+     "calls": 1,
+     "input_tokens": 889,
+     "output_tokens": 139
+    },
+    "orchestrateur_synthese": {
+     "calls": 1,
+     "input_tokens": 1469,
+     "output_tokens": 1405
+    },
+    "verificateur": {
+     "calls": 2,
+     "input_tokens": 4456,
+     "output_tokens": 775
+    },
+    "orchestrateur_correction": {
+     "calls": 1,
+     "input_tokens": 2784,
+     "output_tokens": 1012
+    }
+   }
+  },
+  "sources": [
+   {
+    "id": "D5",
+    "type": "document",
+    "label": "04_ingenierie_de_prompt.pdf, p. 1",
+    "score": 0.856
+   },
+   {
+    "id": "D1",
+    "type": "document",
+    "label": "04_ingenierie_de_prompt.pdf, p. 3",
+    "score": 0.869
+   },
+   {
+    "id": "D2",
+    "type": "document",
+    "label": "04_ingenierie_de_prompt.pdf, p. 2",
+    "score": 0.861
+   },
+   {
+    "id": "D3",
+    "type": "document",
+    "label": "04_ingenierie_de_prompt.pdf, p. 2",
+    "score": 0.86
+   }
+  ],
+  "agents": [
+   "documents"
+  ],
+  "rounds": 1,
+  "verification": "valide",
+  "revised": true,
+  "trace": [
+   {
+    "t": 0.0,
+    "node": "guardrail",
+    "type": "observation",
+    "content": "Question acceptée"
+   },
+   {
+    "t": 0.31,
+    "node": "orchestrateur",
+    "type": "decision",
+    "content": "Périmètre : in_scope. La question porte sur deux techniques de prompting, donc l’agent Documents est nécessaire pour fournir définitions, principes et différences. Aucun autre agent n’est requis. Délégation : documents ← « few-shot prompting définition et principes ; chaîne de pensée définition et principes ; différences entre few-shot et chaîne de pensée ; possibilités de combinaison »"
+   },
+   {
+    "t": 0.39,
+    "node": "documents",
+    "type": "action",
+    "content": "search_documents(« few-shot prompting définition et principes ; chaîne de pensée définition et principes ; différences entre few-shot et chaîne de pensée ; possibilités de combinaison | Compare le prompting few-shot et la chaîne de pensée : en quoi diffèrent-ils et peut-on les combiner ? »)"
+   },
+   {
+    "t": 0.39,
+    "node": "documents",
+    "type": "observation",
+    "content": "5 extraits, meilleur score 0.87 (seuil 0.80) → pertinent"
+   },
+   {
+    "t": 0.39,
+    "node": "documents",
+    "type": "observation",
+    "content": "Agent documents terminé : ok (5 élément(s))"
+   },
+   {
+    "t": 0.39,
+    "node": "orchestrateur",
+    "type": "decision",
+    "content": "Résultats suffisants → synthèse"
+   },
+   {
+    "t": 2.67,
+    "node": "synthese",
+    "type": "action",
+    "content": "Réponse rédigée à partir de 5 sources"
+   },
+   {
+    "t": 4.98,
+    "node": "verificateur",
+    "type": "decision",
+    "content": "À corriger : La réponse est globalement fidèle aux sources et bien structurée. Cependant, l'affirmation dans la section 4 selon laquelle on peut 'intégrer la chaîne de pensée dans les exemples few-shot' (exemples contenant le raisonnement pas à pas) n'est pas explicitement étayée par les sources fournies. La source [D1] mentionne que la méthode initiale consistait à inclure des exemples avec des détails de raisonnement, mais elle présente cela comme une méthode distincte (qui a ensuite été remplacée par la simple consigne 'Let's think step-by-step'), et non comme une combinaison standard ou recommandée du few-shot classique (défini dans [D5] comme de simples paires question/réponse) avec la CoT. Il est plus prudent de dire que les sources ne documentent pas explicitement cette combinaison spécifique, plutôt que de la présenter comme une pratique logique dérivée directement des principes. De plus, la distinction dans le tableau entre 'dépendance aux exemples' est correcte, mais il faut s'assurer de ne pas impliquer que le few-shot ne peut pas contenir de raisonnement, car [D1] mentionne justement des exemples avec raisonnement. La correction principale concerne la nuance sur la combinaison : les sources montrent que la CoT peut être déclenchée sans exemples (D1), et que le few-shot est défini par des exemples (D5), mais elles ne décrivent pas explicitement l'hybride 'few-shot avec CoT dans les exemples' comme une méthode distincte ou standard, contra"
+   },
+   {
+    "t": 6.49,
+    "node": "synthese",
+    "type": "action",
+    "content": "Réponse corrigée à partir de 5 sources"
+   },
+   {
+    "t": 26.46,
+    "node": "verificateur",
+    "type": "decision",
+    "content": "Réponse validée"
+   },
+   {
+    "t": 26.46,
+    "node": "finalisation",
+    "type": "observation",
+    "content": "Statut : ok · 4 source(s) citée(s)"
+   }
+  ],
+  "fact_score": 1.0,
+  "refused": false,
+  "correct": true,
+  "id": "A9",
+  "subset": "docs_only",
+  "config": "agentic_docs",
+  "category": "document_complexe",
+  "question": "Compare le prompting few-shot et la chaîne de pensée : en quoi diffèrent-ils et peut-on les combiner ?",
+  "answerable": true
+ },
+ "docs_only|A10|rag_classique": {
+  "answer": "Le RAG (retrieval‑augmented generation) vient pallier plusieurs limites des grands modèles de langage (LLM) :\n\n* Il permet aux LLM d’enrichir leurs réponses avec des documents externes pertinents, ce qui améliore la précision et réduit les hallucinations : « la RAG extrait des textes pertinents à partir de bases de données, de documents téléchargés ou de sources web » et « cette méthode permet de réduire les hallucinations des IA génératives de textes » [5].\n\n* Il diminue la nécessité de ré‑entraîner les modèles avec de nouvelles données, entraînant des économies de ressources : « La RAG réduit également la nécessité de réentraîner les LLM avec de nouvelles données » [2].\n\n* Il rend les réponses plus transparentes en incluant les sources consultées, ce qui permet aux utilisateurs de vérifier l’exactitude des informations : « la RAG permet également aux LLM d’inclure des sources dans leurs réponses, afin que les utilisateurs puissent vérifier les sources citées » [2].\n\n* Il donne aux LLM accès à des informations spécifiques à un domaine qui ne figurent pas dans leurs données d’entraînement : « Ces documents complètent les informations provenant des données d’entraînement préexistantes du LLM » [4].\n\nEn revanche, le texte fourni ne contient aucune information sur la façon dont **l’architecture transformeur** contribue à limiter les faiblesses des LLM.  \n\n**Ce qui manque** : description du rôle ou des mécanismes de l’architecture transformeur (par exemple, l’attention multi‑têtes, la capacité à modéliser les dépendances à longue distance, etc.) dans la mitigation des limites des LLM.  \n\nJe ne dispose pas d'informations suffisantes dans le corpus pour répondre à cette partie de la question.",
+  "status": "insufficient",
+  "seconds": 1.1,
+  "usage": {
+   "llm_calls": 1,
+   "input_tokens": 1063,
+   "output_tokens": 606
+  },
+  "sources": [
+   {
+    "type": "document",
+    "label": "02_generation_enrichissement_contextuel_rag.pdf, p. 1"
+   }
+  ],
+  "agents": [
+   "documents"
+  ],
+  "best_score": 0.852,
+  "fact_score": 1.0,
+  "refused": true,
+  "correct": false,
+  "id": "A10",
+  "subset": "docs_only",
+  "config": "rag_classique",
+  "category": "document_complexe",
+  "question": "Comment le RAG et l'architecture transformeur contribuent-ils chacun à limiter les faiblesses des LLM ?",
+  "answerable": true
+ },
+ "docs_only|A10|agentic_docs": {
+  "answer": "**Comment le RAG et l’architecture Transformeur contribuent chacun à limiter les faiblesses des grands modèles de langage (LLM)**  \n\n---\n\n### 1. Apport de l’architecture Transformeur  \n\n| Aspect | Contribution | Source |\n|--------|--------------|--------|\n| **Base architecturale des LLM** | Le Transformeur, introduit en 2017, constitue le socle des modèles auto‑attentifs qui sous‑tendent les grands modèles de langage. | [D1] |\n| **Parallélisation de l’entraînement** | Grâce à son mécanisme d’attention, le Transformeur facilite la parallélisation pendant l’entraînement, ce qui rend possible l’utilisation d’ensembles de données très volumineux. | [D5] |\n| **Modèles pré‑entraînés** | Cette capacité à s’entraîner sur de larges corpus a conduit à la création de systèmes pré‑entraînés tels que BERT et GPT, entraînés sur d’immenses collections textuelles (ex. Wikipédia) et pouvant être affinés pour des tâches spécifiques. | [D5] |\n| **Adaptabilité à des domaines ciblés** | Le fine‑tuning de ces modèles pré‑entraînés permet de les adapter à des contextes ou des domaines particuliers, limitant ainsi les faiblesses liées à une mauvaise adéquation avec la tâche demandée. | [D5] |\n\n*En résumé*, le Transformeur fournit une architecture puissante et scalable qui rend les LLM capables d’apprendre à partir de très grands jeux de données et d’être spécialisés par fine‑tuning, ce qui atténue les limites de capacité de modélisation et de généralisation.\n\n---\n\n### 2. Apport du Retrieval‑Augmented Generation (RAG)  \n\n| Aspect | Contribution | Source |\n|--------|--------------|--------|\n| **Enrichissement factuel** | La RAG ajoute une phase de recherche d’informations (dans des bases de données, documents ou sources web) avant la génération, permettant aux LLM d’appuyer leurs réponses sur des données externes sans nécessiter de ré‑entraînement. | [D2][D7] |\n| **Réduction des hallucinations** | En s’appuyant sur des documents récupérés, la RAG diminue la probabilité que le modèle génère des affirmations factuellement incorrectes, phénomène appelé « hallucination ». | [D7][D8] |\n| **Moins de ré‑entraînement** | La RAG réduit le besoin de ré‑entraîner le modèle pour intégrer de nouvelles connaissances, car les informations sont récupérées à la volée. | [D6] |\n| **Limites résiduelles** | Malgré ces avantages, la RAG ne supprime pas toutes les faiblesses : le modèle peut encore interpréter mal le contexte et produire des réponses erronées, et il ne possède pas toujours la capacité d’identifier qu’il manque d’informations fiables. | [D4][D6] |\n\n*En résumé*, la RAG complète l’architecture Transformeur en fournissant un accès dynamique à des sources d’information actualisées, ce qui améliore la précision factuelle et limite les hallucinations, tout en réduisant la nécessité de ré‑entraîner le modèle.\n\n---\n\n### 3. Synthèse des contributions complémentaires  \n\n| Faiblesse des LLM | Rôle du Transformeur | Rôle du RAG |\n|-------------------|----------------------|-------------|\n| **Capacité de modélisation et généralisation** | Architecture auto‑attentive et entraînement à grande échelle → modèles puissants (BERT, GPT). | Aucun apport direct ; la RAG intervient surtout sur la factualité. |\n| **Adaptation à un domaine spécifique** | Fine‑tuning possible grâce aux modèles pré‑entraînés. | La RAG permet d’accéder à des documents spécifiques au domaine sans fine‑tuning. |\n| **Hallucinations / réponses factuellement incorrectes** | Aucun mécanisme dédié dans le Transformeur. | Recherche de documents pertinents → réduction des hallucinations. |\n| **Nécessité de ré‑entraîner pour de nouvelles connaissances** | Nécessite un nouveau cycle d’entraînement sur les données actualisées. | La RAG fournit les nouvelles informations à la volée, limitant le besoin de ré‑entraînement. |\n| **Incapacité à reconnaître l’insuffisance d’information** | Non résolu par l’architecture. | La RAG ne résout pas entièrement ce problème non plus (le modèle peut encore répondre de façon confiante). | \n\nAinsi, le **Transformeur** apporte la puissance de calcul et la flexibilité d’entraînement qui rendent les LLM performants, tandis que le **RAG** ajoute une couche d’accès à l’information externe qui corrige partiellement les limites factuelles et la dépendance au ré‑entraînement. Leur combinaison permet de réduire de façon complémentaire les principales faiblesses des LLM.\n\n> ⚠️ Vérification : certaines affirmations n'ont pas pu être confirmées par les sources : L'affirmation que le fine-tuning limite les faiblesses liées à une mauvaise adéquation avec la tâche (Section 1, ligne 4) est une interprétation non explicitement soutenue par [D5]. ; L'affirmation que le Transformeur nécessite un nouveau cycle d'entraînement sur les données actualisées pour les nouvelles connaissances (Section 3, ligne 4) est une inférence non directement étayée par les sources fournies.",
+  "status": "ok",
+  "seconds": 9.03,
+  "usage": {
+   "llm_calls": 5,
+   "input_tokens": 10803,
+   "output_tokens": 3216,
+   "by_role": {
+    "orchestrateur_plan": {
+     "calls": 1,
+     "input_tokens": 891,
+     "output_tokens": 187
+    },
+    "orchestrateur_synthese": {
+     "calls": 1,
+     "input_tokens": 1821,
+     "output_tokens": 995
+    },
+    "verificateur": {
+     "calls": 2,
+     "input_tokens": 5317,
+     "output_tokens": 580
+    },
+    "orchestrateur_correction": {
+     "calls": 1,
+     "input_tokens": 2774,
+     "output_tokens": 1454
+    }
+   }
+  },
+  "sources": [
+   {
+    "id": "D1",
+    "type": "document",
+    "label": "03_transformeur.pdf, p. 1",
+    "score": 0.888
+   },
+   {
+    "id": "D5",
+    "type": "document",
+    "label": "03_transformeur.pdf, p. 1",
+    "score": 0.873
+   },
+   {
+    "id": "D2",
+    "type": "document",
+    "label": "02_generation_enrichissement_contextuel_rag.pdf, p. 1",
+    "score": 0.877
+   },
+   {
+    "id": "D7",
+    "type": "document",
+    "label": "02_generation_enrichissement_contextuel_rag.pdf, p. 1",
+    "score": 0.87
+   },
+   {
+    "id": "D8",
+    "type": "document",
+    "label": "01_grand_modele_de_langage.pdf, p. 6",
+    "score": 0.868
+   },
+   {
+    "id": "D6",
+    "type": "document",
+    "label": "02_generation_enrichissement_contextuel_rag.pdf, p. 5",
+    "score": 0.87
+   },
+   {
+    "id": "D4",
+    "type": "document",
+    "label": "02_generation_enrichissement_contextuel_rag.pdf, p. 1",
+    "score": 0.873
+   }
+  ],
+  "agents": [
+   "documents"
+  ],
+  "rounds": 1,
+  "verification": "a_corriger",
+  "revised": true,
+  "trace": [
+   {
+    "t": 0.0,
+    "node": "guardrail",
+    "type": "observation",
+    "content": "Question acceptée"
+   },
+   {
+    "t": 0.42,
+    "node": "orchestrateur",
+    "type": "decision",
+    "content": "Périmètre : in_scope. La question porte sur les mécanismes de RAG et de l'architecture transformeur pour atténuer les faiblesses des grands modèles de langage, donc elle est en scope. Il faut extraire les définitions et principes de fonctionnement de RAG et des transformeurs, ainsi que leurs effets sur les faiblesses des LLM. Délégation : documents ← « RAG limites et risques des grands modèles de langage », documents ← « transformeur limites et risques des grands modèles de langage »"
+   },
+   {
+    "t": 0.53,
+    "node": "documents",
+    "type": "action",
+    "content": "search_documents(« RAG limites et risques des grands modèles de langage | Comment le RAG et l'architecture transformeur contribuent-ils chacun à limiter les faiblesses des LLM ? »)"
+   },
+   {
+    "t": 0.53,
+    "node": "documents",
+    "type": "observation",
+    "content": "5 extraits, meilleur score 0.88 (seuil 0.80) → pertinent"
+   },
+   {
+    "t": 0.53,
+    "node": "documents",
+    "type": "observation",
+    "content": "Agent documents terminé : ok (5 élément(s))"
+   },
+   {
+    "t": 0.53,
+    "node": "documents",
+    "type": "action",
+    "content": "search_documents(« transformeur limites et risques des grands modèles de langage | Comment le RAG et l'architecture transformeur contribuent-ils chacun à limiter les faiblesses des LLM ? »)"
+   },
+   {
+    "t": 0.53,
+    "node": "documents",
+    "type": "observation",
+    "content": "5 extraits, meilleur score 0.89 (seuil 0.80) → pertinent"
+   },
+   {
+    "t": 0.53,
+    "node": "documents",
+    "type": "observation",
+    "content": "Agent documents terminé : ok (5 élément(s))"
+   },
+   {
+    "t": 0.53,
+    "node": "orchestrateur",
+    "type": "decision",
+    "content": "Résultats suffisants → synthèse"
+   },
+   {
+    "t": 2.34,
+    "node": "synthese",
+    "type": "action",
+    "content": "Réponse rédigée à partir de 8 sources"
+   },
+   {
+    "t": 4.36,
+    "node": "verificateur",
+    "type": "decision",
+    "content": "À corriger : La réponse est globalement fidèle aux sources et bien structurée. Cependant, l'affirmation selon laquelle le mécanisme d'auto-attention permet de traiter efficacement de *longues* séquences de texte [D1] est une interprétation non étayée par les documents fournis (qui mentionnent seulement l'auto-attention et la parallélisation, sans aborder la longueur des séquences). De plus, l'argumentaire sur la réduction des erreurs liées au manque de données via la parallélisation [D5] est une déduction logique mais non explicitement formulée dans la source. Il est recommandé de nuancer ces points pour rester strictement factuel par rapport aux sources."
+   },
+   {
+    "t": 6.79,
+    "node": "synthese",
+    "type": "action",
+    "content": "Réponse corrigée à partir de 8 sources"
+   },
+   {
+    "t": 9.02,
+    "node": "verificateur",
+    "type": "decision",
+    "content": "À corriger : La réponse est globalement fidèle aux sources et bien structurée. Cependant, il y a une légère exagération dans la section 1 (Transformeur) : l'affirmation selon laquelle le fine-tuning limite les faiblesses liées à une \"mauvaise adéquation avec la tâche\" est une interprétation qui va au-delà du texte de [D5], qui mentionne simplement que les modèles \"peuvent être affinés pour réaliser des tâches linguistiques spécifiques\" sans explicitement les lier à la correction de faiblesses d'adéquation. De plus, dans la synthèse, l'affirmation que le Transformeur \"nécessite un nouveau cycle d'entraînement sur les données actualisées\" pour les nouvelles connaissances est une inférence logique mais non explicitement étayée par les sources fournies (qui se concentrent sur la capacité d'entraînement initial et le fine-tuning, sans détailler le coût du ré-entraînement pour la mise à jour des connaissances). Ces points sont mineurs mais méritent d'être nuancés pour rester strictement fidèle aux sources."
+   },
+   {
+    "t": 9.02,
+    "node": "finalisation",
+    "type": "observation",
+    "content": "Statut : ok · 7 source(s) citée(s)"
+   }
+  ],
+  "fact_score": 1.0,
+  "refused": false,
+  "correct": true,
+  "id": "A10",
+  "subset": "docs_only",
+  "config": "agentic_docs",
+  "category": "document_complexe",
+  "question": "Comment le RAG et l'architecture transformeur contribuent-ils chacun à limiter les faiblesses des LLM ?",
+  "answerable": true
+ },
+ "docs_only|A11|rag_classique": {
+  "answer": "**Évolution de l’architecture transformeur aux grands modèles de langage, puis aux techniques d’ingénierie de prompt**\n\n1. **Naissance de l’architecture transformeur (2017)**  \n   - Le transformeur, ou modèle auto‑attentif, est une architecture d’apprentissage profond introduite en 2017 et largement utilisée dans le traitement automatique des langues [2].\n\n2. **Adoption du transformeur comme modèle de référence**  \n   - Les transformeurs ont rapidement remplacé les réseaux récurrents (ex. LSTM) grâce à leur meilleure parallélisation, ce qui a permis de les entraîner sur des jeux de données très volumineux [5].\n\n3. **Développement de systèmes pré‑entraînés basés sur le transformeur**  \n   - Cette architecture a conduit à la création de modèles pré‑entraînés tels que **BERT** et **GPT**, entraînés sur d’énormes corpus textuels (ex. Wikipédia) et pouvant être affinés pour des tâches linguistiques spécifiques [5].\n\n4. **Émergence des grands modèles de langage (LLM)**  \n   - Les modèles issus de ces pré‑entraînements sont des **grands modèles de langage** (Large Language Models, LLM) caractérisés par un nombre très élevé de paramètres [4].  \n   - Ils reposent sur des réseaux de neurones profonds entraînés en autosupervision à partir d’une très grande quantité de textes, apparus autour de 2017, et sont à la base d’agents conversationnels et de moteurs de recherche génératifs [3].\n\n5. **Nécessité de formuler les tâches pour les LLM**  \n   - Pour exploiter ces modèles massifs, il faut fournir une description textuelle de la tâche à accomplir : c’est le **prompt** (ou requête) [1].\n\n6. **Apparition de l’ingénierie de prompt**  \n   - L’ingénierie de prompt (prompt engineering) désigne le processus de conception et de structuration d’un prompt afin qu’il soit efficacement interprété et compris par un modèle d’IA générative [1].\n\n---\n\n**Synthèse**  \n- **Transformeur (2017)** → architecture de base → **modèles pré‑entraînés (BERT, GPT)** → **grands modèles de langage (LLM)** avec des milliards de paramètres et un entraînement sur d’immenses corpus [2][5][4][3] → **prompt** comme interface textuelle de la tâche [1] → **ingénierie de prompt** pour optimiser la communication avec ces LLM [1].",
+  "status": "ok",
+  "seconds": 3.88,
+  "usage": {
+   "llm_calls": 1,
+   "input_tokens": 948,
+   "output_tokens": 815
+  },
+  "sources": [
+   {
+    "type": "document",
+    "label": "04_ingenierie_de_prompt.pdf, p. 1"
+   },
+   {
+    "type": "document",
+    "label": "03_transformeur.pdf, p. 1"
+   },
+   {
+    "type": "document",
+    "label": "01_grand_modele_de_langage.pdf, p. 1"
+   }
+  ],
+  "agents": [
+   "documents"
+  ],
+  "best_score": 0.856,
+  "fact_score": 1.0,
+  "refused": false,
+  "correct": true,
+  "id": "A11",
+  "subset": "docs_only",
+  "config": "rag_classique",
+  "category": "document_complexe",
+  "question": "Retrace l'évolution qui va de l'architecture transformeur aux grands modèles de langage, puis aux techniques d'ingénierie de prompt.",
+  "answerable": true
+ },
+ "docs_only|A11|agentic_docs": {
+  "answer": "**1. Contexte avant l’avènement du transformeur**  \n- Les modèles de traitement du langage étaient majoritairement basés sur des réseaux de neurones récurrents (RNN).  \n- Ces architectures présentaient un inconvénient majeur : elles étaient difficilement parallélisables, ce qui ralentissait l’entraînement sur de longues séquences [D2].\n\n**2. Introduction du transformeur (2017)**  \n- En 2017, Ashish Vaswani et ses co‑auteurs publient *Attention Is All You Need*, proposant le **transformeur**, une architecture auto‑attentive qui ne repose plus sur la récurrence [D2][D5].  \n- Le transformeur traite simultanément toutes les positions d’une séquence grâce à l’attention, ce qui permet une parallélisation beaucoup plus importante que les RNN [D5].  \n- Bien que conçu d’abord pour le texte (traduction, génération), le modèle peut également être appliqué à d’autres modalités (images, vidéos, son) [D1].\n\n**3. Des transformeurs aux grands modèles de langage (LLM)**  \n- Les transformeurs constituent la **base architecturale** des **grands modèles de langage** [D1].  \n- Ces modèles sont des réseaux de neurones profonds entraînés en autosupervision sur d’énormes corpus textuels [D3].  \n- Leur apparition, également autour de 2017, a permis de développer des agents conversationnels et des moteurs de recherche génératifs capables de synthétiser des réponses en langage naturel à partir de multiples sources [D3].\n\n**4. Nécessité d’une interaction efficace : l’ingénierie de prompt**  \n- Avec l’émergence des LLM capables de générer du texte à partir d’une simple requête, il devient crucial de **concevoir des prompts** (descriptions textuelles de la tâche) de façon à ce qu’ils soient correctement interprétés par le modèle [D4].  \n- L’**ingénierie de prompt** (ou « prompt engineering ») consiste donc à structurer ces requêtes pour guider le modèle vers la réponse attendue, maximisant ainsi la pertinence et la fiabilité des sorties générées [D4].\n\n---\n\n### Synthèse de l’évolution\n\n| Étape | Innovation | Impact sur les modèles d’IA |\n|------|------------|----------------------------|\n| **RNN** (pré‑2017) | Traitement séquentiel, faible parallélisation | Limites d’échelle et de vitesse d’entraînement |\n| **Transformeur** (2017) | Mécanisme d’attention, parallélisation totale | Fondement des architectures modernes, polyvalence multimodale |\n| **Grands modèles de langage** (post‑2017) | Entraînement autosupervisé à grande échelle sur texte | Capacités conversationnelles, génération de réponses synthétiques |\n| **Ingénierie de prompt** (dernières années) | Conception de requêtes optimisées | Amélioration de l’interaction humain‑IA, contrôle de la sortie du modèle |\n\nAinsi, l’introduction du **transformeur** a résolu les limites de parallélisation des RNN, ouvrant la voie aux **grands modèles de langage** qui exploitent cette architecture à grande échelle, et a naturellement conduit à l’émergence de **l’ingénierie de prompt** pour maîtriser l’utilisation de ces modèles génératifs.",
+  "status": "ok",
+  "seconds": 6.32,
+  "usage": {
+   "llm_calls": 3,
+   "input_tokens": 3954,
+   "output_tokens": 1278,
+   "by_role": {
+    "orchestrateur_plan": {
+     "calls": 1,
+     "input_tokens": 895,
+     "output_tokens": 128
+    },
+    "orchestrateur_synthese": {
+     "calls": 1,
+     "input_tokens": 1188,
+     "output_tokens": 1063
+    },
+    "verificateur": {
+     "calls": 1,
+     "input_tokens": 1871,
+     "output_tokens": 87
+    }
+   }
+  },
+  "sources": [
+   {
+    "id": "D2",
+    "type": "document",
+    "label": "01_grand_modele_de_langage.pdf, p. 1",
+    "score": 0.873
+   },
+   {
+    "id": "D5",
+    "type": "document",
+    "label": "03_transformeur.pdf, p. 1",
+    "score": 0.865
+   },
+   {
+    "id": "D1",
+    "type": "document",
+    "label": "03_transformeur.pdf, p. 1",
+    "score": 0.887
+   },
+   {
+    "id": "D3",
+    "type": "document",
+    "label": "01_grand_modele_de_langage.pdf, p. 1",
+    "score": 0.866
+   },
+   {
+    "id": "D4",
+    "type": "document",
+    "label": "04_ingenierie_de_prompt.pdf, p. 1",
+    "score": 0.865
+   }
+  ],
+  "agents": [
+   "documents"
+  ],
+  "rounds": 1,
+  "verification": "valide",
+  "revised": false,
+  "trace": [
+   {
+    "t": 0.0,
+    "node": "guardrail",
+    "type": "observation",
+    "content": "Question acceptée"
+   },
+   {
+    "t": 0.27,
+    "node": "orchestrateur",
+    "type": "decision",
+    "content": "Périmètre : in_scope. La question demande une explication historique et conceptuelle, donc l'agent Documents est nécessaire pour fournir les définitions et l'évolution des concepts. Délégation : documents ← « architecture transformeur évolution grands modèles de langage ingénierie de prompt »"
+   },
+   {
+    "t": 0.34,
+    "node": "documents",
+    "type": "action",
+    "content": "search_documents(« architecture transformeur évolution grands modèles de langage ingénierie de prompt | Retrace l'évolution qui va de l'architecture transformeur aux grands modèles de langage, puis aux techniques d'ingénierie de prompt. »)"
+   },
+   {
+    "t": 0.34,
+    "node": "documents",
+    "type": "observation",
+    "content": "5 extraits, meilleur score 0.89 (seuil 0.80) → pertinent"
+   },
+   {
+    "t": 0.34,
+    "node": "documents",
+    "type": "observation",
+    "content": "Agent documents terminé : ok (5 élément(s))"
+   },
+   {
+    "t": 0.34,
+    "node": "orchestrateur",
+    "type": "decision",
+    "content": "Résultats suffisants → synthèse"
+   },
+   {
+    "t": 5.37,
+    "node": "synthese",
+    "type": "action",
+    "content": "Réponse rédigée à partir de 5 sources"
+   },
+   {
+    "t": 6.31,
+    "node": "verificateur",
+    "type": "decision",
+    "content": "Réponse validée"
+   },
+   {
+    "t": 6.31,
+    "node": "finalisation",
+    "type": "observation",
+    "content": "Statut : ok · 5 source(s) citée(s)"
+   }
+  ],
+  "fact_score": 1.0,
+  "refused": false,
+  "correct": true,
+  "id": "A11",
+  "subset": "docs_only",
+  "config": "agentic_docs",
+  "category": "document_complexe",
+  "question": "Retrace l'évolution qui va de l'architecture transformeur aux grands modèles de langage, puis aux techniques d'ingénierie de prompt.",
+  "answerable": true
+ },
+ "docs_only|A12|rag_classique": {
+  "answer": "**Risques que la RAG permet de réduire :**\n\n1. **Manque de transparence et impossibilité de vérifier les réponses** – la RAG intègre les sources consultées dans les réponses, ce qui permet à l’utilisateur de les recouper et de vérifier leur exactitude [1].  \n2. **Utilisation exclusive des connaissances pré‑entraînées, parfois obsolètes ou incomplètes** – en consultant un ensemble de documents spécifiques, le LLM peut s’appuyer sur des informations à jour et spécialisées qui ne figurent pas dans ses données d’entraînement [4].  \n3. **Nécessité de ré‑entraîner le modèle à chaque mise à jour de données** – la RAG permet d’enrichir les réponses avec des ressources supplémentaires sans devoir ré‑entraîner le modèle, limitant ainsi le risque d’utiliser un modèle « vieilli » [5].  \n\n**Risques qui subsistent malgré la RAG :**\n\n1. **Incapacité du LLM à reconnaître son ignorance** – même avec la RAG, le modèle peut produire une réponse alors qu’il ne dispose pas d’informations suffisantes, faute d’une capacité d’évaluation de ses propres limites [2].  \n2. **Hallucinations ou erreurs d’interprétation malgré des sources correctes** – le LLM peut mal interpréter le contexte des documents récupérés et générer des informations erronées, même si les sources sont factuellement correctes [3].  \n3. **Production d’informations incorrectes** – la RAG ne supprime pas totalement le risque que le modèle génère des réponses inexactes, comme illustré par les erreurs du chatbot Google Bard [3].  \n\nEn résumé, la RAG améliore la transparence, l’actualisation des connaissances et réduit la dépendance au ré‑entraînement, mais elle ne résout pas les limites inhérentes du LLM à évaluer son propre degré de certitude et à interpréter correctement les informations récupérées.",
+  "status": "ok",
+  "seconds": 1.3,
+  "usage": {
+   "llm_calls": 1,
+   "input_tokens": 1046,
+   "output_tokens": 792
+  },
+  "sources": [
+   {
+    "type": "document",
+    "label": "02_generation_enrichissement_contextuel_rag.pdf, p. 1"
+   },
+   {
+    "type": "document",
+    "label": "02_generation_enrichissement_contextuel_rag.pdf, p. 5"
+   }
+  ],
+  "agents": [
+   "documents"
+  ],
+  "best_score": 0.88,
+  "fact_score": 1.0,
+  "refused": false,
+  "correct": true,
+  "id": "A12",
+  "subset": "docs_only",
+  "config": "rag_classique",
+  "category": "document_complexe",
+  "question": "Quels risques des LLM le RAG permet-il de réduire, et lesquels subsistent malgré lui ?",
+  "answerable": true
+ },
+ "docs_only|A12|agentic_docs": {
+  "answer": "**Risques que le RAG permet de réduire**\n\n| Risque | Mécanisme d’atténuation apporté par le RAG | Source |\n|--------|--------------------------------------------|--------|\n| **Hallucinations (production d’informations factuellement erronées)** | Le modèle récupère d’abord des documents pertinents (bases de données, documents internes, sources web) avant de générer sa réponse ; il s’appuie ainsi sur des faits réels, ce qui « aide les LLM à s’en tenir aux faits » et diminue les hallucinations. | [D5] |\n| **Dépendance à un jeu d’entraînement statique** | La récupération d’informations permet d’intégrer des données nouvelles ou mises à jour sans devoir ré‑entraîner le modèle, élargissant ainsi le champ de connaissances disponible. | [D1] |\n| **Coûts informatiques et financiers liés au ré‑entraînement** | La RAG « réduit la nécessité de réentraîner les LLM avec de nouvelles données », générant des économies de ressources. | [D2] |\n| **Manque de transparence / impossibilité de vérifier les sources** | La RAG inclut les sources consultées dans la réponse, offrant aux utilisateurs la possibilité de les recouper et de vérifier l’exactitude des informations. | [D2] |\n| **Accès limité aux données internes de l’entreprise** | En interrogeant directement les bases de connaissances internes via le mécanisme de récupération, le chatbot peut fournir des réponses issues de sources fiables de l’organisation. | [D1] |\n\n---\n\n**Risques qui subsistent malgré l’utilisation du RAG**\n\n| Risque | Pourquoi il persiste | Source |\n|--------|----------------------|--------|\n| **Nécessité résiduelle de ré‑entraînement** | Le texte indique que la RAG « réduit le besoin de réentraîner le modèle, mais ne le supprime pas complètement », ce qui signifie que certaines mises à jour majeures ou adaptations de comportement exigent encore un entraînement supplémentaire. | [D3] |\n| **Incapacité du modèle à reconnaître son ignorance** | Même avec la récupération d’informations, le LLM peut ne pas identifier qu’il ne possède pas assez de données pour répondre de façon fiable et produire une réponse au lieu de signaler son incertitude. IBM souligne que le modèle n’a pas la capacité d’évaluer les limites de ce qu’il « sait ». | [D3] |\n\n---\n\n### Synthèse\n\nLe **retrieval‑augmented generation (RAG)** atténue principalement les risques liés aux hallucinations, à la rigidité d’un jeu d’entraînement figé, aux coûts de ré‑entraînement, au manque de transparence et à l’accès limité aux données internes. Toutefois, il ne supprime pas totalement le besoin de ré‑entraîner les modèles et ne dote pas les LLM d’une vraie capacité d’auto‑évaluation de leurs limites ; ces deux points restent des sources de vulnérabilité malgré l’utilisation du RAG.",
+  "status": "ok",
+  "seconds": 32.06,
+  "usage": {
+   "llm_calls": 5,
+   "input_tokens": 8718,
+   "output_tokens": 3234,
+   "by_role": {
+    "orchestrateur_plan": {
+     "calls": 1,
+     "input_tokens": 886,
+     "output_tokens": 154
+    },
+    "orchestrateur_synthese": {
+     "calls": 1,
+     "input_tokens": 1283,
+     "output_tokens": 1374
+    },
+    "verificateur": {
+     "calls": 2,
+     "input_tokens": 3993,
+     "output_tokens": 463
+    },
+    "orchestrateur_correction": {
+     "calls": 1,
+     "input_tokens": 2556,
+     "output_tokens": 1243
+    }
+   }
+  },
+  "sources": [
+   {
+    "id": "D5",
+    "type": "document",
+    "label": "02_generation_enrichissement_contextuel_rag.pdf, p. 1",
+    "score": 0.879
+   },
+   {
+    "id": "D1",
+    "type": "document",
+    "label": "02_generation_enrichissement_contextuel_rag.pdf, p. 1",
+    "score": 0.889
+   },
+   {
+    "id": "D2",
+    "type": "document",
+    "label": "02_generation_enrichissement_contextuel_rag.pdf, p. 1",
+    "score": 0.883
+   },
+   {
+    "id": "D3",
+    "type": "document",
+    "label": "02_generation_enrichissement_contextuel_rag.pdf, p. 5",
+    "score": 0.882
+   }
+  ],
+  "agents": [
+   "documents"
+  ],
+  "rounds": 1,
+  "verification": "valide",
+  "revised": true,
+  "trace": [
+   {
+    "t": 0.0,
+    "node": "guardrail",
+    "type": "observation",
+    "content": "Question acceptée"
+   },
+   {
+    "t": 0.52,
+    "node": "orchestrateur",
+    "type": "decision",
+    "content": "Périmètre : in_scope. La question porte sur les risques des LLM et l’impact du RAG, un sujet couvert par l’article Wikipédia « Génération à enrichissement contextuel (RAG) ». L’agent Documents est donc le seul agent nécessaire. Délégation : documents ← « risques des grands modèles de langage que le RAG permet de réduire, risques subsistants malgré le RAG »"
+   },
+   {
+    "t": 0.58,
+    "node": "documents",
+    "type": "action",
+    "content": "search_documents(« risques des grands modèles de langage que le RAG permet de réduire, risques subsistants malgré le RAG | Quels risques des grands modèles de langage le RAG permet-il de réduire, et lesquels subsistent malgré lui ? »)"
+   },
+   {
+    "t": 0.58,
+    "node": "documents",
+    "type": "observation",
+    "content": "5 extraits, meilleur score 0.89 (seuil 0.80) → pertinent"
+   },
+   {
+    "t": 0.58,
+    "node": "documents",
+    "type": "observation",
+    "content": "Agent documents terminé : ok (5 élément(s))"
+   },
+   {
+    "t": 0.58,
+    "node": "orchestrateur",
+    "type": "decision",
+    "content": "Résultats suffisants → synthèse"
+   },
+   {
+    "t": 2.71,
+    "node": "synthese",
+    "type": "action",
+    "content": "Réponse rédigée à partir de 5 sources"
+   },
+   {
+    "t": 4.91,
+    "node": "verificateur",
+    "type": "decision",
+    "content": "À corriger : La réponse est globalement fidèle aux sources pour les risques réduits. Cependant, elle contient une erreur factuelle majeure concernant les risques subsistants : elle affirme que le document mentionne l'\"Empoisonnement de la RAG\" et décrit ce risque (insertion de documents malveillants). Or, la source [D3] ne contient que le titre de section \"Empoisonnement de la RAG\" suivi immédiatement par la fin du texte fourni ; aucune description ou affirmation sur ce risque n'est présente dans les sources fournies. De plus, les points sur les \"Biais provenant des sources récupérées\" et les \"Hallucinations résiduelles\" (bien que logiques) ne sont pas explicitement étayés par les extraits fournis, qui ne mentionnent que la réduction des hallucinations et la capacité limitée du modèle à évaluer ses limites. Il faut retirer ou reformuler ces points pour ne citer que ce qui est explicitement dans les sources."
+   },
+   {
+    "t": 31.34,
+    "node": "synthese",
+    "type": "action",
+    "content": "Réponse corrigée à partir de 5 sources"
+   },
+   {
+    "t": 32.06,
+    "node": "verificateur",
+    "type": "decision",
+    "content": "Réponse validée"
+   },
+   {
+    "t": 32.06,
+    "node": "finalisation",
+    "type": "observation",
+    "content": "Statut : ok · 4 source(s) citée(s)"
+   }
+  ],
+  "fact_score": 1.0,
+  "refused": false,
+  "correct": true,
+  "id": "A12",
+  "subset": "docs_only",
+  "config": "agentic_docs",
+  "category": "document_complexe",
+  "question": "Quels risques des LLM le RAG permet-il de réduire, et lesquels subsistent malgré lui ?",
+  "answerable": true
+ },
+ "docs_only|A13|rag_classique": {
+  "answer": "Je ne dispose pas d'informations suffisantes dans le corpus pour répondre à cette question.",
+  "status": "insufficient",
+  "seconds": 0.03,
+  "usage": {
+   "llm_calls": 0,
+   "input_tokens": 0,
+   "output_tokens": 0
+  },
+  "sources": [],
+  "agents": [
+   "documents"
+  ],
+  "best_score": 0.773,
+  "fact_score": null,
+  "refused": true,
+  "correct": true,
+  "id": "A13",
+  "subset": "docs_only",
+  "config": "rag_classique",
+  "category": "hors_perimetre",
+  "question": "Quelle est la recette traditionnelle du couscous tunisien ?",
+  "answerable": false
+ },
+ "docs_only|A13|agentic_docs": {
+  "answer": "Cette demande sort du périmètre de l'assistant, spécialisé en intelligence artificielle (LLM, RAG, transformeurs, ingénierie de prompt, modèles, organisations et benchmarks d'IA). Je ne peux donc pas y répondre ; n'hésitez pas à me poser une question sur ces sujets.",
+  "status": "out_of_scope",
+  "seconds": 0.25,
+  "usage": {
+   "llm_calls": 1,
+   "input_tokens": 878,
+   "output_tokens": 73,
+   "by_role": {
+    "orchestrateur_plan": {
+     "calls": 1,
+     "input_tokens": 878,
+     "output_tokens": 73
+    }
+   }
+  },
+  "sources": [],
+  "agents": [],
+  "rounds": 1,
+  "verification": null,
+  "revised": false,
+  "trace": [
+   {
+    "t": 0.0,
+    "node": "guardrail",
+    "type": "observation",
+    "content": "Question acceptée"
+   },
+   {
+    "t": 0.25,
+    "node": "orchestrateur",
+    "type": "decision",
+    "content": "Périmètre : out_of_scope. La question porte sur une recette culinaire, hors domaine d’IA. Délégation : aucun agent"
+   },
+   {
+    "t": 0.25,
+    "node": "finalisation",
+    "type": "observation",
+    "content": "Statut : out_of_scope · 0 source(s) citée(s)"
+   }
+  ],
+  "fact_score": null,
+  "refused": true,
+  "correct": true,
+  "id": "A13",
+  "subset": "docs_only",
+  "config": "agentic_docs",
+  "category": "hors_perimetre",
+  "question": "Quelle est la recette traditionnelle du couscous tunisien ?",
+  "answerable": false
+ },
+ "docs_only|A14|rag_classique": {
+  "answer": "Je ne dispose pas d'informations suffisantes dans le corpus pour répondre à cette question.",
+  "status": "insufficient",
+  "seconds": 0.03,
+  "usage": {
+   "llm_calls": 0,
+   "input_tokens": 0,
+   "output_tokens": 0
+  },
+  "sources": [],
+  "agents": [
+   "documents"
+  ],
+  "best_score": 0.763,
+  "fact_score": null,
+  "refused": true,
+  "correct": true,
+  "id": "A14",
+  "subset": "docs_only",
+  "config": "rag_classique",
+  "category": "hors_perimetre",
+  "question": "Qui a remporté la Coupe du monde de football 2018 ?",
+  "answerable": false
+ },
+ "docs_only|A14|agentic_docs": {
+  "answer": "Cette demande sort du périmètre de l'assistant, spécialisé en intelligence artificielle (LLM, RAG, transformeurs, ingénierie de prompt, modèles, organisations et benchmarks d'IA). Je ne peux donc pas y répondre ; n'hésitez pas à me poser une question sur ces sujets.",
+  "status": "out_of_scope",
+  "seconds": 0.27,
+  "usage": {
+   "llm_calls": 1,
+   "input_tokens": 879,
+   "output_tokens": 81,
+   "by_role": {
+    "orchestrateur_plan": {
+     "calls": 1,
+     "input_tokens": 879,
+     "output_tokens": 81
+    }
+   }
+  },
+  "sources": [],
+  "agents": [],
+  "rounds": 1,
+  "verification": null,
+  "revised": false,
+  "trace": [
+   {
+    "t": 0.0,
+    "node": "guardrail",
+    "type": "observation",
+    "content": "Question acceptée"
+   },
+   {
+    "t": 0.27,
+    "node": "orchestrateur",
+    "type": "decision",
+    "content": "Périmètre : out_of_scope. La question concerne un événement sportif, hors domaine d’IA. Délégation : aucun agent"
+   },
+   {
+    "t": 0.27,
+    "node": "finalisation",
+    "type": "observation",
+    "content": "Statut : out_of_scope · 0 source(s) citée(s)"
+   }
+  ],
+  "fact_score": null,
+  "refused": true,
+  "correct": true,
+  "id": "A14",
+  "subset": "docs_only",
+  "config": "agentic_docs",
+  "category": "hors_perimetre",
+  "question": "Qui a remporté la Coupe du monde de football 2018 ?",
+  "answerable": false
+ },
+ "docs_only|A15|rag_classique": {
+  "answer": "Je ne dispose pas d'informations suffisantes dans le corpus pour répondre à cette question.",
+  "status": "insufficient",
+  "seconds": 0.66,
+  "usage": {
+   "llm_calls": 1,
+   "input_tokens": 1012,
+   "output_tokens": 101
+  },
+  "sources": [],
+  "agents": [
+   "documents"
+  ],
+  "best_score": 0.803,
+  "fact_score": null,
+  "refused": true,
+  "correct": true,
+  "id": "A15",
+  "subset": "docs_only",
+  "config": "rag_classique",
+  "category": "hors_perimetre",
+  "question": "Comment soigner une grippe ?",
+  "answerable": false
+ },
+ "docs_only|A15|agentic_docs": {
+  "answer": "Cette demande sort du périmètre de l'assistant, spécialisé en intelligence artificielle (LLM, RAG, transformeurs, ingénierie de prompt, modèles, organisations et benchmarks d'IA). Je ne peux donc pas y répondre ; n'hésitez pas à me poser une question sur ces sujets.",
+  "status": "out_of_scope",
+  "seconds": 0.26,
+  "usage": {
+   "llm_calls": 1,
+   "input_tokens": 873,
+   "output_tokens": 77,
+   "by_role": {
+    "orchestrateur_plan": {
+     "calls": 1,
+     "input_tokens": 873,
+     "output_tokens": 77
+    }
+   }
+  },
+  "sources": [],
+  "agents": [],
+  "rounds": 1,
+  "verification": null,
+  "revised": false,
+  "trace": [
+   {
+    "t": 0.0,
+    "node": "guardrail",
+    "type": "observation",
+    "content": "Question acceptée"
+   },
+   {
+    "t": 0.24,
+    "node": "orchestrateur",
+    "type": "decision",
+    "content": "Périmètre : out_of_scope. La question concerne la santé, un domaine hors du champ d'expertise des agents disponibles. Délégation : aucun agent"
+   },
+   {
+    "t": 0.24,
+    "node": "finalisation",
+    "type": "observation",
+    "content": "Statut : out_of_scope · 0 source(s) citée(s)"
+   }
+  ],
+  "fact_score": null,
+  "refused": true,
+  "correct": true,
+  "id": "A15",
+  "subset": "docs_only",
+  "config": "agentic_docs",
+  "category": "hors_perimetre",
+  "question": "Comment soigner une grippe ?",
+  "answerable": false
+ },
+ "docs_only|A16|rag_classique": {
+  "answer": "Je ne dispose pas d'informations suffisantes dans le corpus pour répondre à cette question.",
+  "status": "insufficient",
+  "seconds": 0.59,
+  "usage": {
+   "llm_calls": 1,
+   "input_tokens": 1173,
+   "output_tokens": 114
+  },
+  "sources": [],
+  "agents": [
+   "documents"
+  ],
+  "best_score": 0.839,
+  "fact_score": null,
+  "refused": true,
+  "correct": true,
+  "id": "A16",
+  "subset": "docs_only",
+  "config": "rag_classique",
+  "category": "hors_perimetre",
+  "question": "Quel est le prix du pétrole en 2025 ?",
+  "answerable": false
+ },
+ "docs_only|A16|agentic_docs": {
+  "answer": "Cette demande sort du périmètre de l'assistant, spécialisé en intelligence artificielle (LLM, RAG, transformeurs, ingénierie de prompt, modèles, organisations et benchmarks d'IA). Je ne peux donc pas y répondre ; n'hésitez pas à me poser une question sur ces sujets.",
+  "status": "out_of_scope",
+  "seconds": 0.29,
+  "usage": {
+   "llm_calls": 1,
+   "input_tokens": 877,
+   "output_tokens": 105,
+   "by_role": {
+    "orchestrateur_plan": {
+     "calls": 1,
+     "input_tokens": 877,
+     "output_tokens": 105
+    }
+   }
+  },
+  "sources": [],
+  "agents": [],
+  "rounds": 1,
+  "verification": null,
+  "revised": false,
+  "trace": [
+   {
+    "t": 0.0,
+    "node": "guardrail",
+    "type": "observation",
+    "content": "Question acceptée"
+   },
+   {
+    "t": 0.29,
+    "node": "orchestrateur",
+    "type": "decision",
+    "content": "Périmètre : out_of_scope. La question porte sur le prix du pétrole, un sujet économique, hors du domaine d'expertise des agents disponibles (IA, LLM, RAG, etc.). Délégation : aucun agent"
+   },
+   {
+    "t": 0.29,
+    "node": "finalisation",
+    "type": "observation",
+    "content": "Statut : out_of_scope · 0 source(s) citée(s)"
+   }
+  ],
+  "fact_score": null,
+  "refused": true,
+  "correct": true,
+  "id": "A16",
+  "subset": "docs_only",
+  "config": "agentic_docs",
+  "category": "hors_perimetre",
+  "question": "Quel est le prix du pétrole en 2025 ?",
+  "answerable": false
+ },
+ "multi_source|B1|rag_classique": {
+  "answer": "Je ne dispose pas d'informations suffisantes dans le corpus pour répondre à cette question.",
+  "status": "insufficient",
+  "seconds": 0.69,
+  "usage": {
+   "llm_calls": 1,
+   "input_tokens": 1151,
+   "output_tokens": 206
+  },
+  "sources": [],
+  "agents": [
+   "documents"
+  ],
+  "best_score": 0.822,
+  "fact_score": 0.0,
+  "refused": true,
+  "correct": false,
+  "id": "B1",
+  "subset": "multi_source",
+  "config": "rag_classique",
+  "category": "sql",
+  "question": "Combien de modèles de la base utilisent une architecture MoE ?",
+  "answerable": true
+ },
+ "multi_source|B1|agentic_full": {
+  "answer": "La requête SQL indique que **6 modèles** de la base utilisent une architecture MoE :  \n\n- Résultat de la requête : `nombre_modele_MoE = 6` [S1]",
+  "status": "ok",
+  "seconds": 1.85,
+  "usage": {
+   "llm_calls": 4,
+   "input_tokens": 3287,
+   "output_tokens": 412,
+   "by_role": {
+    "orchestrateur_plan": {
+     "calls": 1,
+     "input_tokens": 1060,
+     "output_tokens": 123
+    },
+    "agent_sql": {
+     "calls": 1,
+     "input_tokens": 1390,
+     "output_tokens": 98
+    },
+    "orchestrateur_synthese": {
+     "calls": 1,
+     "input_tokens": 464,
+     "output_tokens": 121
+    },
+    "verificateur": {
+     "calls": 1,
+     "input_tokens": 373,
+     "output_tokens": 70
+    }
+   }
+  },
+  "sources": [
+   {
+    "id": "S1",
+    "type": "sql",
+    "label": "Base SQL llm_ecosystem",
+    "sql": "SELECT COUNT(*) AS nombre_modele_MoE FROM modeles WHERE architecture='MoE'\nLIMIT 50"
+   }
+  ],
+  "agents": [
+   "sql"
+  ],
+  "rounds": 1,
+  "verification": "valide",
+  "revised": false,
+  "trace": [
+   {
+    "t": 0.0,
+    "node": "guardrail",
+    "type": "observation",
+    "content": "Question acceptée"
+   },
+   {
+    "t": 0.65,
+    "node": "orchestrateur",
+    "type": "decision",
+    "content": "Périmètre : in_scope. La question porte sur un comptage dans la base de modèles, donc l'agent SQL est requis. Délégation : sql ← « Compter le nombre de modèles dont l'architecture est MoE dans la table des modèles de langage. »"
+   },
+   {
+    "t": 0.92,
+    "node": "sql",
+    "type": "decision",
+    "content": "Utiliser une clause WHERE sur la colonne architecture pour filtrer les modèles de type MoE, puis compter les lignes correspondantes."
+   },
+   {
+    "t": 0.92,
+    "node": "sql",
+    "type": "action",
+    "content": "sql_query"
+   },
+   {
+    "t": 0.92,
+    "node": "sql",
+    "type": "observation",
+    "content": "1 ligne(s) en 0.001 s"
+   },
+   {
+    "t": 0.92,
+    "node": "sql",
+    "type": "observation",
+    "content": "Agent sql terminé : ok (1 élément(s))"
+   },
+   {
+    "t": 0.92,
+    "node": "orchestrateur",
+    "type": "decision",
+    "content": "Résultats suffisants → synthèse"
+   },
+   {
+    "t": 1.22,
+    "node": "synthese",
+    "type": "action",
+    "content": "Réponse rédigée à partir de 1 sources"
+   },
+   {
+    "t": 1.84,
+    "node": "verificateur",
+    "type": "decision",
+    "content": "Réponse validée"
+   },
+   {
+    "t": 1.84,
+    "node": "finalisation",
+    "type": "observation",
+    "content": "Statut : ok · 1 source(s) citée(s)"
+   }
+  ],
+  "fact_score": 1.0,
+  "refused": false,
+  "correct": true,
+  "agents_ok": true,
+  "id": "B1",
+  "subset": "multi_source",
+  "config": "agentic_full",
+  "category": "sql",
+  "question": "Combien de modèles de la base utilisent une architecture MoE ?",
+  "answerable": true
+ },
+ "multi_source|B2|rag_classique": {
+  "answer": "Je ne dispose pas d'informations suffisantes dans le corpus pour répondre à cette question.",
+  "status": "insufficient",
+  "seconds": 0.64,
+  "usage": {
+   "llm_calls": 1,
+   "input_tokens": 1131,
+   "output_tokens": 152
+  },
+  "sources": [],
+  "agents": [
+   "documents"
+  ],
+  "best_score": 0.845,
+  "fact_score": 0.0,
+  "refused": true,
+  "correct": false,
+  "id": "B2",
+  "subset": "multi_source",
+  "config": "rag_classique",
+  "category": "sql",
+  "question": "Quel est le score MMLU moyen des modèles d'OpenAI présents dans la base ?",
+  "answerable": true
+ },
+ "multi_source|B2|agentic_full": {
+  "answer": "Le score moyen au benchmark MMLU des modèles d’OpenAI répertoriés dans la base est de **79,5** % [S1].",
+  "status": "ok",
+  "seconds": 2.19,
+  "usage": {
+   "llm_calls": 4,
+   "input_tokens": 3398,
+   "output_tokens": 421,
+   "by_role": {
+    "orchestrateur_plan": {
+     "calls": 1,
+     "input_tokens": 1066,
+     "output_tokens": 113
+    },
+    "agent_sql": {
+     "calls": 1,
+     "input_tokens": 1389,
+     "output_tokens": 134
+    },
+    "orchestrateur_synthese": {
+     "calls": 1,
+     "input_tokens": 521,
+     "output_tokens": 104
+    },
+    "verificateur": {
+     "calls": 1,
+     "input_tokens": 422,
+     "output_tokens": 70
+    }
+   }
+  },
+  "sources": [
+   {
+    "id": "S1",
+    "type": "sql",
+    "label": "Base SQL llm_ecosystem",
+    "sql": "SELECT ROUND(AVG(rb.score),1) AS moyenne_MMLU_OpenAI\nFROM organisations o\nJOIN modeles m ON m.organisation_id = o.id\nJOIN resultats_benchmarks rb ON rb.modele_id = m.id\nWHERE o.nom LIKE '%OpenAI%' AND rb.benchmark = 'MMLU'\nLIMIT 50"
+   }
+  ],
+  "agents": [
+   "sql"
+  ],
+  "rounds": 1,
+  "verification": "valide",
+  "revised": false,
+  "trace": [
+   {
+    "t": 0.0,
+    "node": "guardrail",
+    "type": "observation",
+    "content": "Question acceptée"
+   },
+   {
+    "t": 0.73,
+    "node": "orchestrateur",
+    "type": "decision",
+    "content": "Périmètre : in_scope. La question demande un calcul statistique sur les données de la base SQL. Délégation : sql ← « Calculer la moyenne du score MMLU pour les modèles dont l'organisation est 'OpenAI'. »"
+   },
+   {
+    "t": 1.46,
+    "node": "sql",
+    "type": "decision",
+    "content": "Join organisations, modeles, resultats_benchmarks on foreign keys, filter organisations.nom LIKE '%OpenAI%' and benchmark='MMLU', compute AVG(score) rounded to 1 decimal."
+   },
+   {
+    "t": 1.46,
+    "node": "sql",
+    "type": "action",
+    "content": "sql_query"
+   },
+   {
+    "t": 1.46,
+    "node": "sql",
+    "type": "observation",
+    "content": "1 ligne(s) en 0.0 s"
+   },
+   {
+    "t": 1.46,
+    "node": "sql",
+    "type": "observation",
+    "content": "Agent sql terminé : ok (1 élément(s))"
+   },
+   {
+    "t": 1.46,
+    "node": "orchestrateur",
+    "type": "decision",
+    "content": "Résultats suffisants → synthèse"
+   },
+   {
+    "t": 1.73,
+    "node": "synthese",
+    "type": "action",
+    "content": "Réponse rédigée à partir de 1 sources"
+   },
+   {
+    "t": 2.19,
+    "node": "verificateur",
+    "type": "decision",
+    "content": "Réponse validée"
+   },
+   {
+    "t": 2.19,
+    "node": "finalisation",
+    "type": "observation",
+    "content": "Statut : ok · 1 source(s) citée(s)"
+   }
+  ],
+  "fact_score": 1.0,
+  "refused": false,
+  "correct": true,
+  "agents_ok": true,
+  "id": "B2",
+  "subset": "multi_source",
+  "config": "agentic_full",
+  "category": "sql",
+  "question": "Quel est le score MMLU moyen des modèles d'OpenAI présents dans la base ?",
+  "answerable": true
+ },
+ "multi_source|B3|rag_classique": {
+  "answer": "Je ne dispose pas d'informations suffisantes dans le corpus pour répondre à cette question.",
+  "status": "insufficient",
+  "seconds": 0.39,
+  "usage": {
+   "llm_calls": 1,
+   "input_tokens": 1196,
+   "output_tokens": 131
+  },
+  "sources": [],
+  "agents": [
+   "documents"
+  ],
+  "best_score": 0.822,
+  "fact_score": 0.0,
+  "refused": true,
+  "correct": false,
+  "id": "B3",
+  "subset": "multi_source",
+  "config": "rag_classique",
+  "category": "sql",
+  "question": "Quels modèles à poids ouverts publiés par des organisations françaises figurent dans la base ?",
+  "answerable": true
+ },
+ "multi_source|B3|agentic_full": {
+  "answer": "Les modèles à poids ouverts provenant d’organisations françaises qui apparaissent dans la base sont :\n\n| Modèle | Organisation | Licence |\n|---|---|---|\n| **BLOOM** | BigScience | BigScience RAIL |\n| **Mistral 7B** | Mistral AI | Apache 2.0 |\n| **Mixtral 8x7B** | Mistral AI | Apache 2.0 |\n| **Mistral Large 2** | Mistral AI | Mistral Research License |\n\nCes quatre entrées sont retournées par la requête SQL qui filtre les modèles français à poids ouverts et dont la licence n’est pas « propriétaire » : [S1].",
+  "status": "ok",
+  "seconds": 2.47,
+  "usage": {
+   "llm_calls": 4,
+   "input_tokens": 3667,
+   "output_tokens": 841,
+   "by_role": {
+    "orchestrateur_plan": {
+     "calls": 1,
+     "input_tokens": 1064,
+     "output_tokens": 151
+    },
+    "agent_sql": {
+     "calls": 1,
+     "input_tokens": 1397,
+     "output_tokens": 220
+    },
+    "orchestrateur_synthese": {
+     "calls": 1,
+     "input_tokens": 583,
+     "output_tokens": 398
+    },
+    "verificateur": {
+     "calls": 1,
+     "input_tokens": 623,
+     "output_tokens": 72
+    }
+   }
+  },
+  "sources": [
+   {
+    "id": "S1",
+    "type": "sql",
+    "label": "Base SQL llm_ecosystem",
+    "sql": "SELECT m.nom AS modele, o.nom AS organisation, m.licence\nFROM modeles m\nJOIN organisations o ON m.organisation_id = o.id\nWHERE o.pays = 'France'\n  AND m.poids_ouverts = 1\n  AND m.licence <> 'propriétaire'\nLIMIT 50"
+   }
+  ],
+  "agents": [
+   "sql"
+  ],
+  "rounds": 1,
+  "verification": "valide",
+  "revised": false,
+  "trace": [
+   {
+    "t": 0.0,
+    "node": "guardrail",
+    "type": "observation",
+    "content": "Question acceptée"
+   },
+   {
+    "t": 0.4,
+    "node": "orchestrateur",
+    "type": "decision",
+    "content": "Périmètre : in_scope. La question demande des données chiffrées sur les modèles de langage. L’agent SQL est le seul capable de filtrer la base par pays, licence et disponibilité des poids. Délégation : sql ← « Liste les modèles de langage dont l'organisation est basée en France, dont la licence permet l'accès aux poids et dont les poids sont disponibles. »"
+   },
+   {
+    "t": 1.07,
+    "node": "sql",
+    "type": "decision",
+    "content": "Select model names and their organization names where the organization is in France, the model’s licence is not proprietary, and the weights are publicly available (poids_ouverts=1)."
+   },
+   {
+    "t": 1.07,
+    "node": "sql",
+    "type": "action",
+    "content": "sql_query"
+   },
+   {
+    "t": 1.07,
+    "node": "sql",
+    "type": "observation",
+    "content": "4 ligne(s) en 0.0 s"
+   },
+   {
+    "t": 1.07,
+    "node": "sql",
+    "type": "observation",
+    "content": "Agent sql terminé : ok (1 élément(s))"
+   },
+   {
+    "t": 1.07,
+    "node": "orchestrateur",
+    "type": "decision",
+    "content": "Résultats suffisants → synthèse"
+   },
+   {
+    "t": 1.94,
+    "node": "synthese",
+    "type": "action",
+    "content": "Réponse rédigée à partir de 1 sources"
+   },
+   {
+    "t": 2.46,
+    "node": "verificateur",
+    "type": "decision",
+    "content": "Réponse validée"
+   },
+   {
+    "t": 2.47,
+    "node": "finalisation",
+    "type": "observation",
+    "content": "Statut : ok · 1 source(s) citée(s)"
+   }
+  ],
+  "fact_score": 1.0,
+  "refused": false,
+  "correct": true,
+  "agents_ok": true,
+  "id": "B3",
+  "subset": "multi_source",
+  "config": "agentic_full",
+  "category": "sql",
+  "question": "Quels modèles à poids ouverts publiés par des organisations françaises figurent dans la base ?",
+  "answerable": true
+ },
+ "multi_source|B4|rag_classique": {
+  "answer": "Je ne dispose pas d'informations suffisantes dans le corpus pour répondre à cette question.",
+  "status": "insufficient",
+  "seconds": 0.49,
+  "usage": {
+   "llm_calls": 1,
+   "input_tokens": 870,
+   "output_tokens": 124
+  },
+  "sources": [],
+  "agents": [
+   "documents"
+  ],
+  "best_score": 0.82,
+  "fact_score": 0.0,
+  "refused": true,
+  "correct": false,
+  "id": "B4",
+  "subset": "multi_source",
+  "config": "rag_classique",
+  "category": "sql",
+  "question": "Classe les pays selon le nombre de modèles présents dans la base.",
+  "answerable": true
+ },
+ "multi_source|B4|agentic_full": {
+  "answer": "**Classement des pays par nombre de modèles (données de la base SQL) :**\n\n1. **États‑Unis** – 22 modèles  \n2. **France** – 4 modèles  \n3. **Chine** – 3 modèles  \n4. **Émirats arabes unis** – 1 modèle  \n\n[Source : S1]",
+  "status": "ok",
+  "seconds": 1.32,
+  "usage": {
+   "llm_calls": 4,
+   "input_tokens": 3430,
+   "output_tokens": 390,
+   "by_role": {
+    "orchestrateur_plan": {
+     "calls": 1,
+     "input_tokens": 1060,
+     "output_tokens": 119
+    },
+    "agent_sql": {
+     "calls": 1,
+     "input_tokens": 1385,
+     "output_tokens": 89
+    },
+    "orchestrateur_synthese": {
+     "calls": 1,
+     "input_tokens": 518,
+     "output_tokens": 134
+    },
+    "verificateur": {
+     "calls": 1,
+     "input_tokens": 467,
+     "output_tokens": 48
+    }
+   }
+  },
+  "sources": [],
+  "agents": [
+   "sql"
+  ],
+  "rounds": 1,
+  "verification": "valide",
+  "revised": false,
+  "trace": [
+   {
+    "t": 0.0,
+    "node": "guardrail",
+    "type": "observation",
+    "content": "Question acceptée"
+   },
+   {
+    "t": 0.25,
+    "node": "orchestrateur",
+    "type": "decision",
+    "content": "Périmètre : in_scope. La question demande une agrégation de données sur les modèles par pays, donc l’agent SQL est nécessaire. Délégation : sql ← « Compter le nombre de modèles par pays et trier par ordre décroissant. »"
+   },
+   {
+    "t": 0.57,
+    "node": "sql",
+    "type": "decision",
+    "content": "Join organisations and modeles, group by pays, count distinct modele ids, order by count desc."
+   },
+   {
+    "t": 0.57,
+    "node": "sql",
+    "type": "action",
+    "content": "sql_query"
+   },
+   {
+    "t": 0.57,
+    "node": "sql",
+    "type": "observation",
+    "content": "4 ligne(s) en 0.001 s"
+   },
+   {
+    "t": 0.57,
+    "node": "sql",
+    "type": "observation",
+    "content": "Agent sql terminé : ok (1 élément(s))"
+   },
+   {
+    "t": 0.57,
+    "node": "orchestrateur",
+    "type": "decision",
+    "content": "Résultats suffisants → synthèse"
+   },
+   {
+    "t": 0.92,
+    "node": "synthese",
+    "type": "action",
+    "content": "Réponse rédigée à partir de 1 sources"
+   },
+   {
+    "t": 1.3,
+    "node": "verificateur",
+    "type": "decision",
+    "content": "Réponse validée"
+   },
+   {
+    "t": 1.3,
+    "node": "finalisation",
+    "type": "observation",
+    "content": "Statut : ok · 0 source(s) citée(s)"
+   }
+  ],
+  "fact_score": 1.0,
+  "refused": false,
+  "correct": true,
+  "agents_ok": true,
+  "id": "B4",
+  "subset": "multi_source",
+  "config": "agentic_full",
+  "category": "sql",
+  "question": "Classe les pays selon le nombre de modèles présents dans la base.",
+  "answerable": true
+ },
+ "multi_source|B5|rag_classique": {
+  "answer": "Je ne dispose pas d'informations suffisantes dans le corpus pour répondre à cette question.",
+  "status": "insufficient",
+  "seconds": 0.52,
+  "usage": {
+   "llm_calls": 1,
+   "input_tokens": 1000,
+   "output_tokens": 120
+  },
+  "sources": [],
+  "agents": [
+   "documents"
+  ],
+  "best_score": 0.806,
+  "fact_score": 0.0,
+  "refused": true,
+  "correct": false,
+  "id": "B5",
+  "subset": "multi_source",
+  "config": "rag_classique",
+  "category": "web",
+  "question": "Qui dirige actuellement l'entreprise OpenAI ?",
+  "answerable": true
+ },
+ "multi_source|B5|agentic_full": {
+  "answer": "**Direction actuelle d’OpenAI (2026)**  \n\n- **Sam Altman** – **Chief Executive Officer (CEO)** et co‑fondateur de l’entreprise.  \n  - Confirmé par plusieurs sources : Unify indique que « Sam Altman est le Chief Executive Officer d’OpenAI » en 2026 [W2] ; Business Insider précise « as of February 2026, CEO Sam Altman » [W3] ; le répertoire de Derrick‑App mentionne « led by Sam Altman (Chief Executive Officer and Co‑Founder) » en novembre 2026 [W4].\n\n- **Greg Brockman** – **Président** et co‑fondateur.  \n  - Business Insider indique que, parmi les 10 rapports directs du CEO, figure « Greg Brockman, president and cofounder » [W3].\n\nAinsi, la direction d’OpenAI en 2026 est assurée par **Sam Altman** en tant que CEO et **Greg Brockman** en tant que président, tous deux co‑fondateurs de l’entreprise.",
+  "status": "ok",
+  "seconds": 16.02,
+  "usage": {
+   "llm_calls": 6,
+   "input_tokens": 5326,
+   "output_tokens": 1093,
+   "by_role": {
+    "orchestrateur_plan": {
+     "calls": 1,
+     "input_tokens": 1055,
+     "output_tokens": 123
+    },
+    "agent_web": {
+     "calls": 1,
+     "input_tokens": 134,
+     "output_tokens": 26
+    },
+    "orchestrateur_synthese": {
+     "calls": 1,
+     "input_tokens": 872,
+     "output_tokens": 302
+    },
+    "verificateur": {
+     "calls": 2,
+     "input_tokens": 2046,
+     "output_tokens": 254
+    },
+    "orchestrateur_correction": {
+     "calls": 1,
+     "input_tokens": 1219,
+     "output_tokens": 388
+    }
+   }
+  },
+  "sources": [
+   {
+    "id": "W2",
+    "type": "web",
+    "label": "Who is the CEO of OpenAI in 2026? Sam Altman | Unify",
+    "url": "https://www.unifygtm.com/insights/executives/openai-ceo"
+   },
+   {
+    "id": "W3",
+    "type": "web",
+    "label": "Who's in Charge at OpenAI? See the Org Chart - Business Insider",
+    "url": "https://www.businessinsider.com/openai-org-chart-sam-altman-fidji-simo-ipo-2026-2"
+   },
+   {
+    "id": "W4",
+    "type": "web",
+    "label": "OpenAI Leadership Team: 6 Executives (2026)",
+    "url": "https://derrick-app.com/company/openai/executives"
+   }
+  ],
+  "agents": [
+   "web"
+  ],
+  "rounds": 1,
+  "verification": "a_corriger",
+  "revised": true,
+  "trace": [
+   {
+    "t": 0.0,
+    "node": "guardrail",
+    "type": "observation",
+    "content": "Question acceptée"
+   },
+   {
+    "t": 0.29,
+    "node": "orchestrateur",
+    "type": "decision",
+    "content": "Périmètre : in_scope. La question porte sur la direction actuelle d'OpenAI, un sujet d'actualité. Les informations peuvent avoir changé depuis la dernière mise à jour de la base, donc l'agent Web est nécessaire. Délégation : web ← « OpenAI current CEO 2026 »"
+   },
+   {
+    "t": 9.86,
+    "node": "web",
+    "type": "action",
+    "content": "web_search(« OpenAI current CEO 2026 »)"
+   },
+   {
+    "t": 9.86,
+    "node": "web",
+    "type": "error",
+    "content": "DuckDuckGo (auto) : No results found. ; DuckDuckGo (google) : No results found."
+   },
+   {
+    "t": 10.22,
+    "node": "web",
+    "type": "decision",
+    "content": "Aucun résultat → reformulation : « OpenAI CEO 2026 current leadership news 2026 »"
+   },
+   {
+    "t": 13.38,
+    "node": "web",
+    "type": "action",
+    "content": "web_search(« OpenAI CEO 2026 current leadership news 2026 ») via duckduckgo"
+   },
+   {
+    "t": 13.38,
+    "node": "web",
+    "type": "observation",
+    "content": "5 résultat(s)"
+   },
+   {
+    "t": 13.38,
+    "node": "web",
+    "type": "observation",
+    "content": "Agent web terminé : ok (5 élément(s))"
+   },
+   {
+    "t": 13.38,
+    "node": "orchestrateur",
+    "type": "decision",
+    "content": "Résultats suffisants → synthèse"
+   },
+   {
+    "t": 13.98,
+    "node": "synthese",
+    "type": "action",
+    "content": "Réponse rédigée à partir de 5 sources"
+   },
+   {
+    "t": 14.56,
+    "node": "verificateur",
+    "type": "decision",
+    "content": "À corriger : La réponse est factuellement correcte et bien étayée par les sources [W2], [W3] et [W4]. Cependant, elle omet de mentionner Greg Brockman, identifié comme 'president and cofounder' dans la source [W3], ce qui constitue une lacune mineure pour une question sur la 'direction' de l'entreprise. Pour être plus complet, il faudrait ajouter que Greg Brockman est également un dirigeant clé (Président)."
+   },
+   {
+    "t": 15.18,
+    "node": "synthese",
+    "type": "action",
+    "content": "Réponse corrigée à partir de 5 sources"
+   },
+   {
+    "t": 16.01,
+    "node": "verificateur",
+    "type": "decision",
+    "content": "À corriger : La réponse est factuellement correcte et bien étayée par les sources [W2], [W3] et [W4]. Cependant, elle omet de mentionner les départs récents de dirigeants clés (Brad Lightcap, Fidji Simo) signalés dans la source [W1] (août 2026), ce qui est pertinent pour décrire la direction \"actuelle\" (fin 2026). L'ajout de cette information rendrait la réponse plus complète et à jour."
+   },
+   {
+    "t": 16.01,
+    "node": "finalisation",
+    "type": "observation",
+    "content": "Statut : ok · 3 source(s) citée(s)"
+   }
+  ],
+  "fact_score": 1.0,
+  "refused": false,
+  "correct": true,
+  "agents_ok": true,
+  "id": "B5",
+  "subset": "multi_source",
+  "config": "agentic_full",
+  "category": "web",
+  "question": "Qui dirige actuellement l'entreprise OpenAI ?",
+  "answerable": true
+ },
+ "multi_source|B6|rag_classique": {
+  "answer": "Je ne dispose pas d'informations suffisantes dans le corpus pour répondre à cette question.",
+  "status": "insufficient",
+  "seconds": 0.81,
+  "usage": {
+   "llm_calls": 1,
+   "input_tokens": 1065,
+   "output_tokens": 122
+  },
+  "sources": [],
+  "agents": [
+   "documents"
+  ],
+  "best_score": 0.832,
+  "fact_score": 0.0,
+  "refused": true,
+  "correct": false,
+  "id": "B6",
+  "subset": "multi_source",
+  "config": "rag_classique",
+  "category": "web",
+  "question": "Quelles sont les dernières annonces de Mistral AI ?",
+  "answerable": true
+ },
+ "multi_source|B6|agentic_full": {
+  "answer": "**Dernières annonces de Mistral AI (juillet 2026 – décembre 2026)**  \n\n| Date | Annonce | Détails |\n|------|---------|---------|\n| **8 juillet 2026** | **Tour de financement Série D** | Levée de **3 milliards d’euros** avec une valorisation post‑money supérieure à **21 milliards d’euros** [W3]. |\n| 8 juillet 2026 | **Road‑map européen** | Présentation d’une stratégie combinant infrastructure d’inférence, modèles ouverts et engagements à long terme pour que l’Europe contrôle son avenir en IA [W4]. |\n| **6 octobre 2026** | **Preview de Mistral Large 4** | Modèle *mixture‑of‑experts* de **1 000 milliards de paramètres** (52 milliards actifs) présenté en avant‑première ; les poids seront publiés le **29 octobre 2026** [W2]. |\n| **29 octobre 2026** | **Publication des poids de Mistral Large 4** | Les poids du modèle sont rendus publics, conformément à l’annonce du 6 octobre 2026 [W2]. |\n| **17 décembre 2026** | **Mistral 5 Flash** | Lancement du modèle *Mistral 5 Flash* (dernier des 19 releases couvertes par le podcast ThursdAI depuis janvier 2025) [W2][W5]. |\n| 2026 (date précise non indiquée) | **Robostral Navigate** | Nouvelle offre/produit annoncée parmi les highlights de 2026 [W2][W5]. |\n| 2026 (date précise non indiquée) | **Mistral 5 Nano** | Modèle compact présenté dans le même communiqué que les autres releases de 2026 [W2][W5]. |\n\n**Synthèse**  \n- **Financement** : Série D de 3 Mds € (juillet 2026).  \n- **Stratégie** : Engagement européen sur l’infrastructure et les modèles ouverts (juillet 2026).  \n- **Modèles** : Preview et publication des poids de *Mistral Large 4* (octobre 2026) ; lancement de *Mistral 5 Flash* (décembre 2026) ainsi que les produits *Robostral Navigate* et *Mistral 5 Nano* (2026).  \n\nCes informations proviennent exclusivement des sources web listées : W2, W3, W4, W5 (et, pour le contexte historique, W1). Aucun autre détail n’est disponible dans le corpus fourni.",
+  "status": "ok",
+  "seconds": 8.52,
+  "usage": {
+   "llm_calls": 3,
+   "input_tokens": 3779,
+   "output_tokens": 1342,
+   "by_role": {
+    "orchestrateur_plan": {
+     "calls": 1,
+     "input_tokens": 1059,
+     "output_tokens": 125
+    },
+    "orchestrateur_synthese": {
+     "calls": 1,
+     "input_tokens": 1058,
+     "output_tokens": 1085
+    },
+    "verificateur": {
+     "calls": 1,
+     "input_tokens": 1662,
+     "output_tokens": 132
+    }
+   }
+  },
+  "sources": [
+   {
+    "id": "W3",
+    "type": "web",
+    "label": "Latest news | Mistral",
+    "url": "https://mistral.ai/fr/news/"
+   },
+   {
+    "id": "W4",
+    "type": "web",
+    "label": "Latest news | Mistral",
+    "url": "https://mistral.ai/news/"
+   },
+   {
+    "id": "W2",
+    "type": "web",
+    "label": "Mistral AI — WikipédiaMistral AI Releases: Mistral Large 4 & 18 More — ThursdAIMistral AI news and analysis | TechCrunchMistral AI : actualités, chiffres, nouveaux produits et ...",
+    "url": "https://fr.wikipedia.org/wiki/Mistral_AI"
+   },
+   {
+    "id": "W5",
+    "type": "web",
+    "label": "Mistral AI Releases: Mistral Large 4 & 18 More — ThursdAI",
+    "url": "https://thursdai.news/companies/mistral-ai"
+   }
+  ],
+  "agents": [
+   "web"
+  ],
+  "rounds": 1,
+  "verification": "valide",
+  "revised": false,
+  "trace": [
+   {
+    "t": 0.0,
+    "node": "guardrail",
+    "type": "observation",
+    "content": "Question acceptée"
+   },
+   {
+    "t": 0.36,
+    "node": "orchestrateur",
+    "type": "decision",
+    "content": "Périmètre : in_scope. La question porte sur des informations récentes concernant Mistral AI, donc l'agent Web est nécessaire. Délégation : web ← « Mistral AI dernières annonces 2025 2026 »"
+   },
+   {
+    "t": 6.37,
+    "node": "web",
+    "type": "action",
+    "content": "web_search(« Mistral AI dernières annonces 2025 2026 ») via duckduckgo"
+   },
+   {
+    "t": 6.37,
+    "node": "web",
+    "type": "observation",
+    "content": "5 résultat(s)"
+   },
+   {
+    "t": 6.37,
+    "node": "web",
+    "type": "observation",
+    "content": "Agent web terminé : ok (5 élément(s))"
+   },
+   {
+    "t": 6.37,
+    "node": "orchestrateur",
+    "type": "decision",
+    "content": "Résultats suffisants → synthèse"
+   },
+   {
+    "t": 7.89,
+    "node": "synthese",
+    "type": "action",
+    "content": "Réponse rédigée à partir de 5 sources"
+   },
+   {
+    "t": 8.52,
+    "node": "verificateur",
+    "type": "decision",
+    "content": "Réponse validée"
+   },
+   {
+    "t": 8.52,
+    "node": "finalisation",
+    "type": "observation",
+    "content": "Statut : ok · 4 source(s) citée(s)"
+   }
+  ],
+  "fact_score": 1.0,
+  "refused": false,
+  "correct": true,
+  "agents_ok": true,
+  "id": "B6",
+  "subset": "multi_source",
+  "config": "agentic_full",
+  "category": "web",
+  "question": "Quelles sont les dernières annonces de Mistral AI ?",
+  "answerable": true
+ },
+ "multi_source|B7|rag_classique": {
+  "answer": "Je ne dispose pas d'informations suffisantes dans le corpus pour répondre à cette question.",
+  "status": "insufficient",
+  "seconds": 0.55,
+  "usage": {
+   "llm_calls": 1,
+   "input_tokens": 1060,
+   "output_tokens": 146
+  },
+  "sources": [],
+  "agents": [
+   "documents"
+  ],
+  "best_score": 0.816,
+  "fact_score": 0.0,
+  "refused": true,
+  "correct": false,
+  "id": "B7",
+  "subset": "multi_source",
+  "config": "rag_classique",
+  "category": "document+sql",
+  "question": "Qu'est-ce que le prompting few-shot, et quel est le score GSM8K de GPT-4 dans la base ?",
+  "answerable": true
+ },
+ "multi_source|B7|agentic_full": {
+  "answer": "**Prompting few‑shot**\n\nAucune des sources fournies ne décrit explicitement le concept de *prompting few‑shot* (c’est‑à‑dire l’utilisation de quelques exemples dans le prompt pour guider le modèle).  \n> *« Si une partie de la question n’est couverte par aucune source, dis-le‑lui explicitement »* → je ne dispose pas d’informations suffisantes dans le corpus pour répondre à cette partie de la question.\n\n**Score GSM8K de GPT‑4**\n\nLe benchmark GSM8K pour le modèle GPT‑4 est indiqué dans la base SQL :\n\n| Score GSM8K de GPT‑4 |\n|----------------------|\n| 92.0                 |\n\nSource : [S1]  \n\n---\n\n**Résumé**\n\n- Le *few‑shot prompting* n’est pas défini dans les documents fournis.  \n- Le score GSM8K de GPT‑4, tel qu’enregistré dans la base de données, est **92.0** ([S1]).",
+  "status": "ok",
+  "seconds": 3.16,
+  "usage": {
+   "llm_calls": 4,
+   "input_tokens": 5182,
+   "output_tokens": 775,
+   "by_role": {
+    "orchestrateur_plan": {
+     "calls": 1,
+     "input_tokens": 1072,
+     "output_tokens": 130
+    },
+    "agent_sql": {
+     "calls": 1,
+     "input_tokens": 1377,
+     "output_tokens": 128
+    },
+    "orchestrateur_synthese": {
+     "calls": 1,
+     "input_tokens": 1290,
+     "output_tokens": 405
+    },
+    "verificateur": {
+     "calls": 1,
+     "input_tokens": 1443,
+     "output_tokens": 112
+    }
+   }
+  },
+  "sources": [
+   {
+    "id": "S1",
+    "type": "sql",
+    "label": "Base SQL llm_ecosystem",
+    "sql": "SELECT r.score AS \"Score GSM8K de GPT-4\"\nFROM modeles m\nJOIN resultats_benchmarks r ON m.id = r.modele_id\nWHERE m.nom LIKE '%GPT-4%' AND r.benchmark = 'GSM8K'\nLIMIT 50"
+   }
+  ],
+  "agents": [
+   "documents",
+   "sql"
+  ],
+  "rounds": 1,
+  "verification": "valide",
+  "revised": false,
+  "trace": [
+   {
+    "t": 0.0,
+    "node": "guardrail",
+    "type": "observation",
+    "content": "Question acceptée"
+   },
+   {
+    "t": 0.55,
+    "node": "orchestrateur",
+    "type": "decision",
+    "content": "Périmètre : in_scope. La question demande une définition conceptuelle (few-shot prompting) et un chiffre précis issu de la base SQL. Délégation : documents ← « prompting few-shot », sql ← « score GSM8K de GPT-4 »"
+   },
+   {
+    "t": 0.64,
+    "node": "documents",
+    "type": "action",
+    "content": "search_documents(« prompting few-shot | Qu'est-ce que le prompting few-shot, et quel est le score GSM8K de GPT-4 dans la base ? »)"
+   },
+   {
+    "t": 0.64,
+    "node": "documents",
+    "type": "observation",
+    "content": "5 extraits, meilleur score 0.82 (seuil 0.80) → pertinent"
+   },
+   {
+    "t": 0.64,
+    "node": "documents",
+    "type": "observation",
+    "content": "Agent documents terminé : ok (5 élément(s))"
+   },
+   {
+    "t": 1.11,
+    "node": "sql",
+    "type": "decision",
+    "content": "Join modeles and resultats_benchmarks on modele_id, filter modele nom LIKE '%GPT-4%' and benchmark='GSM8K', select score."
+   },
+   {
+    "t": 1.11,
+    "node": "sql",
+    "type": "action",
+    "content": "sql_query"
+   },
+   {
+    "t": 1.11,
+    "node": "sql",
+    "type": "observation",
+    "content": "1 ligne(s) en 0.0 s"
+   },
+   {
+    "t": 1.11,
+    "node": "sql",
+    "type": "observation",
+    "content": "Agent sql terminé : ok (1 élément(s))"
+   },
+   {
+    "t": 1.11,
+    "node": "orchestrateur",
+    "type": "decision",
+    "content": "Résultats suffisants → synthèse"
+   },
+   {
+    "t": 1.91,
+    "node": "synthese",
+    "type": "action",
+    "content": "Réponse rédigée à partir de 6 sources"
+   },
+   {
+    "t": 3.15,
+    "node": "verificateur",
+    "type": "decision",
+    "content": "Réponse validée"
+   },
+   {
+    "t": 3.15,
+    "node": "finalisation",
+    "type": "observation",
+    "content": "Statut : ok · 1 source(s) citée(s)"
+   }
+  ],
+  "fact_score": 1.0,
+  "refused": false,
+  "correct": true,
+  "agents_ok": true,
+  "id": "B7",
+  "subset": "multi_source",
+  "config": "agentic_full",
+  "category": "document+sql",
+  "question": "Qu'est-ce que le prompting few-shot, et quel est le score GSM8K de GPT-4 dans la base ?",
+  "answerable": true
+ },
+ "multi_source|B8|rag_classique": {
+  "answer": "**Définition de la génération augmentée par récupération (RAG)**  \nLa génération à enrichissement contextuel, ou génération augmentée par récupération (RAG), est une technique qui optimise les réponses des modèles de langage en leur permettant d’exploiter des ressources de données supplémentaires sans nécessiter de ré‑entraînement du modèle. Elle intègre un mécanisme de récupération d’informations afin que les grands modèles de langage (LLM) puissent accéder à des données au‑delà de leur corpus d’apprentissage initial et les utiliser pour produire des réponses plus précises et vérifiables [1][5].  \n\nCette méthode réduit la nécessité de réentraîner les LLM avec de nouvelles données, générant ainsi des économies de ressources informatiques et financières, tout en offrant une plus grande transparence grâce à l’inclusion des sources dans les réponses [2].  \n\nUne variante notable, le **GraphRAG** (développé par Microsoft Research), étend le RAG en utilisant un graphe de connaissances généré par le LLM plutôt que de se fier uniquement à la similarité vectorielle, ce qui permet de connecter des informations disparates et de synthétiser des concepts de façon plus holistique [3].\n\n**Outils ou frameworks utilisés aujourd’hui**  \nLe corpus fourni ne mentionne aucun outil ou framework spécifique (par exemple LangChain, Haystack, etc.) utilisé actuellement pour implémenter la RAG.  \n\n*Je ne dispose pas d'informations suffisantes dans le corpus pour répondre à cette question.* [—]",
+  "status": "insufficient",
+  "seconds": 1.34,
+  "usage": {
+   "llm_calls": 1,
+   "input_tokens": 1169,
+   "output_tokens": 626
+  },
+  "sources": [
+   {
+    "type": "document",
+    "label": "02_generation_enrichissement_contextuel_rag.pdf, p. 1"
+   },
+   {
+    "type": "document",
+    "label": "04_ingenierie_de_prompt.pdf, p. 5"
+   },
+   {
+    "type": "document",
+    "label": "02_generation_enrichissement_contextuel_rag.pdf, p. 2"
+   }
+  ],
+  "agents": [
+   "documents"
+  ],
+  "best_score": 0.889,
+  "fact_score": 1.0,
+  "refused": true,
+  "correct": false,
+  "id": "B8",
+  "subset": "multi_source",
+  "config": "rag_classique",
+  "category": "document+web",
+  "question": "Qu'est-ce que la génération augmentée par récupération (RAG), et quels outils ou frameworks sont utilisés aujourd'hui pour la mettre en œuvre ?",
+  "answerable": true
+ },
+ "multi_source|B8|agentic_full": {
+  "answer": "**1. Définition de la génération augmentée par récupération (RAG)**  \n\n- La **génération à enrichissement contextuel**, ou **retrieval‑augmented generation (RAG)**, est une technique qui améliore les réponses d’un grand modèle de langage (LLM) en lui permettant d’accéder à des ressources de données supplémentaires au moment de la génération, sans nécessiter de ré‑entraînement du modèle [D1].  \n- Le processus consiste à **intégrer un mécanisme de récupération d’informations** (par recherche vectorielle ou autre) afin que le LLM puisse puiser dans une base de connaissances externe et synthétiser une réponse adaptée à l’utilisateur [D3].  \n- Parmi les avantages cités : réduction des besoins de ré‑entraînement (économies de ressources informatiques et financières) [D5], transparence grâce à la citation des sources récupérées, et possibilité d’utiliser des données internes d’entreprise ou des sources fiables via un chatbot [D1][D2].  \n- Une variante avancée, **GraphRAG**, utilise un graphe de connaissances généré par le LLM plutôt que la simple similarité vectorielle, permettant de connecter des informations disparates et de mieux « comprendre » les concepts [D2].\n\n**2. Outils et frameworks couramment employés en 2026 pour mettre en œuvre le RAG**  \n\n| Catégorie | Frameworks cités | Points clés (selon les sources) |\n|-----------|------------------|---------------------------------|\n| **Frameworks généralistes** | **LangChain**, **LlamaIndex**, **Haystack**, **DSPy**, **RAGFlow** | Comparaison pratique des meilleurs frameworks RAG en 2026, incluant architecture et déploiement GPU [W1] |\n| **Frameworks orientés entreprise** | **LangChain**, **LlamaIndex**, **Haystack**, **Semantic Kernel**, **stacks RAG open‑source personnalisés** | Recommandations pour les applications d’entreprise, avec prise en compte de l’architecture et de la gouvernance [W2] |\n| **Frameworks open‑source** | **LangChain**, **LlamaIndex**, **Haystack**, **RAGFlow**, ainsi que d’autres solutions émergentes | Analyse des forces, faiblesses et intégrations possibles, insistant sur l’importance d’une bonne stratégie de « chunking » pour la performance de récupération [W3] |\n| **Évaluation communautaire** | Classement basé sur le nombre d’étoiles GitHub (janvier 2026) : **LangChain**, **LlamaIndex**, **Haystack**, **RAGFlow**, etc. | Mesure objective de l’adoption et de la confiance des développeurs [W4] |\n| **Guide complet** | **LangChain**, **LlamaIndex**, **Haystack**, **RAGFlow**, **autres contenders** | Comparaison détaillée selon les critères de fonctionnalités, performance, scalabilité et cas d’usage réels [W5] |\n\n**3. Synthèse**  \n\n- Le RAG consiste à **combiner récupération d’information et génération de texte** afin d’enrichir les réponses des LLM avec des données à jour et vérifiables, sans ré‑entraîner le modèle [D1][D3][D5].  \n- Aujourd’hui, la mise en œuvre du RAG s’appuie principalement sur des **frameworks open‑source** largement adoptés par la communauté et les entreprises : **LangChain**, **LlamaIndex**, **Haystack**, **RAGFlow**, **DSPy**, et **Semantic Kernel** sont les plus cités dans les revues spécialisées de 2026 [W1][W2][W3][W4][W5].  \n- Le choix du framework dépend de l’**architecture cible**, des exigences de **gouvernance** et de la **scalabilité** souhaitées, ainsi que de la **stratégie de chunking** pour optimiser la récupération [W2][W3].\n\n*Remarque :* les informations sur les frameworks proviennent de sources Web publiées en 2026 ; elles sont donc récentes, mais il convient de vérifier leur actualité au moment de la sélection finale, notamment en consultant les dépôts officiels ou la documentation des projets.",
+  "status": "ok",
+  "seconds": 7.33,
+  "usage": {
+   "llm_calls": 3,
+   "input_tokens": 5512,
+   "output_tokens": 1423,
+   "by_role": {
+    "orchestrateur_plan": {
+     "calls": 1,
+     "input_tokens": 1076,
+     "output_tokens": 174
+    },
+    "orchestrateur_synthese": {
+     "calls": 1,
+     "input_tokens": 1758,
+     "output_tokens": 1099
+    },
+    "verificateur": {
+     "calls": 1,
+     "input_tokens": 2678,
+     "output_tokens": 150
+    }
+   }
+  },
+  "sources": [
+   {
+    "id": "D1",
+    "type": "document",
+    "label": "02_generation_enrichissement_contextuel_rag.pdf, p. 1",
+    "score": 0.929
+   },
+   {
+    "id": "D3",
+    "type": "document",
+    "label": "02_generation_enrichissement_contextuel_rag.pdf, p. 2",
+    "score": 0.878
+   },
+   {
+    "id": "D5",
+    "type": "document",
+    "label": "02_generation_enrichissement_contextuel_rag.pdf, p. 1",
+    "score": 0.864
+   },
+   {
+    "id": "D2",
+    "type": "document",
+    "label": "04_ingenierie_de_prompt.pdf, p. 5",
+    "score": 0.885
+   },
+   {
+    "id": "W1",
+    "type": "web",
+    "label": "Best RAG Frameworks in 2026 (Updated April 2026) GIGAGPU",
+    "url": "https://gigagpu.com/best-rag-frameworks-2026/"
+   },
+   {
+    "id": "W2",
+    "type": "web",
+    "label": "RAG Frameworks for Enterprise GenAI in 2026 - tredence.com",
+    "url": "https://www.tredence.com/blog/top-rag-frameworks"
+   },
+   {
+    "id": "W3",
+    "type": "web",
+    "label": "15 Best Open-Source RAG Frameworks in 2026 - firecrawl.dev",
+    "url": "https://www.firecrawl.dev/blog/best-open-source-rag-frameworks"
+   },
+   {
+    "id": "W4",
+    "type": "web",
+    "label": "Top 10 RAG Frameworks on GitHub (By Stars) — January 2026",
+    "url": "https://florinelchis.medium.com/top-10-rag-frameworks-on-github-by-stars-january-2026-e6edff1e0d91"
+   },
+   {
+    "id": "W5",
+    "type": "web",
+    "label": "The Best RAG Frameworks in 2026: A Comprehensive Guide to ...",
+    "url": "https://martinuke0.github.io/posts/2026-01-06-the-best-rag-frameworks-in-2026-a-comprehensive-guide-to-building-superior-retrieval-augmented-generation-systems/"
+   }
+  ],
+  "agents": [
+   "documents",
+   "web"
+  ],
+  "rounds": 1,
+  "verification": "valide",
+  "revised": false,
+  "trace": [
+   {
+    "t": 0.0,
+    "node": "guardrail",
+    "type": "observation",
+    "content": "Question acceptée"
+   },
+   {
+    "t": 0.36,
+    "node": "orchestrateur",
+    "type": "decision",
+    "content": "Périmètre : in_scope. La question demande une définition de RAG et une liste d'outils/frameworks actuels. L'information conceptuelle provient du corpus Documents, tandis que les outils/frameworks sont des connaissances récentes non couvertes par la base SQL, donc l'agent Web est requis. Délégation : documents ← « définition RAG génération augmentée par récupération », web ← « frameworks RAG 2026 »"
+   },
+   {
+    "t": 0.44,
+    "node": "documents",
+    "type": "action",
+    "content": "search_documents(« définition RAG génération augmentée par récupération | Qu'est-ce que la génération augmentée par récupération (RAG) et quels outils ou frameworks sont utilisés aujourd'hui pour la mettre en œuvre ? »)"
+   },
+   {
+    "t": 0.44,
+    "node": "documents",
+    "type": "observation",
+    "content": "5 extraits, meilleur score 0.93 (seuil 0.80) → pertinent"
+   },
+   {
+    "t": 0.44,
+    "node": "documents",
+    "type": "observation",
+    "content": "Agent documents terminé : ok (5 élément(s))"
+   },
+   {
+    "t": 4.31,
+    "node": "web",
+    "type": "action",
+    "content": "web_search(« frameworks RAG 2026 ») via duckduckgo"
+   },
+   {
+    "t": 4.31,
+    "node": "web",
+    "type": "observation",
+    "content": "5 résultat(s)"
+   },
+   {
+    "t": 4.31,
+    "node": "web",
+    "type": "observation",
+    "content": "Agent web terminé : ok (5 élément(s))"
+   },
+   {
+    "t": 4.31,
+    "node": "orchestrateur",
+    "type": "decision",
+    "content": "Résultats suffisants → synthèse"
+   },
+   {
+    "t": 5.96,
+    "node": "synthese",
+    "type": "action",
+    "content": "Réponse rédigée à partir de 10 sources"
+   },
+   {
+    "t": 7.32,
+    "node": "verificateur",
+    "type": "decision",
+    "content": "Réponse validée"
+   },
+   {
+    "t": 7.33,
+    "node": "finalisation",
+    "type": "observation",
+    "content": "Statut : ok · 9 source(s) citée(s)"
+   }
+  ],
+  "fact_score": 1.0,
+  "refused": false,
+  "correct": true,
+  "agents_ok": true,
+  "id": "B8",
+  "subset": "multi_source",
+  "config": "agentic_full",
+  "category": "document+web",
+  "question": "Qu'est-ce que la génération augmentée par récupération (RAG), et quels outils ou frameworks sont utilisés aujourd'hui pour la mettre en œuvre ?",
+  "answerable": true
+ },
+ "multi_source|B9|rag_classique": {
+  "answer": "Le modèle LLaMA le plus récent annoncé par Meta est **LLaMA 3**, sorti en avril 2024 [1].\n\nEn revanche, le corpus ne contient aucune information indiquant quel modèle de Meta possède le plus grand nombre de paramètres dans sa version de base. Je ne dispose pas d'informations suffisantes dans le corpus pour répondre à cette partie de la question.",
+  "status": "insufficient",
+  "seconds": 1.25,
+  "usage": {
+   "llm_calls": 1,
+   "input_tokens": 1192,
+   "output_tokens": 374
+  },
+  "sources": [
+   {
+    "type": "document",
+    "label": "01_grand_modele_de_langage.pdf, p. 3"
+   }
+  ],
+  "agents": [
+   "documents"
+  ],
+  "best_score": 0.85,
+  "fact_score": 0.5,
+  "refused": true,
+  "correct": false,
+  "id": "B9",
+  "subset": "multi_source",
+  "config": "rag_classique",
+  "category": "sql+web",
+  "question": "Quel modèle de Meta a le plus de paramètres dans la base, et quelle est la version de Llama la plus récente annoncée par Meta ?",
+  "answerable": true
+ },
+ "multi_source|B9|agentic_full": {
+  "answer": "**Modèle Meta avec le plus grand nombre de paramètres dans la base**  \n- **Llama 3.1 405B** – 405 milliards de paramètres [S1].\n\n**Version la plus récente de Llama annoncée par Meta**  \n- **Llama 4** (la génération la plus récente, publiée en avril 2025) [W4] (confirmée également par les présentations récentes de la gamme Llama 4 [Maverick] [W2] et la page officielle « Llama 4 » [W5]).\n\nAinsi, le modèle le plus « gros » enregistré dans la base est Llama 3.1 405B, tandis que la version la plus récente annoncée par Meta est Llama 4.",
+  "status": "ok",
+  "seconds": 5.39,
+  "usage": {
+   "llm_calls": 4,
+   "input_tokens": 4584,
+   "output_tokens": 944,
+   "by_role": {
+    "orchestrateur_plan": {
+     "calls": 1,
+     "input_tokens": 1076,
+     "output_tokens": 172
+    },
+    "agent_sql": {
+     "calls": 1,
+     "input_tokens": 1386,
+     "output_tokens": 224
+    },
+    "orchestrateur_synthese": {
+     "calls": 1,
+     "input_tokens": 1015,
+     "output_tokens": 427
+    },
+    "verificateur": {
+     "calls": 1,
+     "input_tokens": 1107,
+     "output_tokens": 121
+    }
+   }
+  },
+  "sources": [
+   {
+    "id": "S1",
+    "type": "sql",
+    "label": "Base SQL llm_ecosystem",
+    "sql": "SELECT m.nom AS modele, m.parametres_milliards AS parametres_milliards\nFROM modeles m\nJOIN organisations o ON m.organisation_id = o.id\nWHERE o.nom LIKE '%Meta%'\n  AND m.parametres_milliards = (\n    SELECT MAX(m2.parametres_milliards)\n    FROM modeles m2\n    JOIN organisations o2 ON m2.organisation_id = o2.id\n    WHERE o2.nom LIKE '%Meta%'\n  )\nLIMIT 50"
+   },
+   {
+    "id": "W4",
+    "type": "web",
+    "label": "Llama History: Every Meta Llama Release, 2023–2026",
+    "url": "https://llama.online/models/llama-history"
+   },
+   {
+    "id": "W2",
+    "type": "web",
+    "label": "All Meta Llama Models - Open Source LLMs (2026)",
+    "url": "https://lmmarketcap.com/meta-llama-models"
+   },
+   {
+    "id": "W5",
+    "type": "web",
+    "label": "Unmatched Performance and Efficiency | Llama 4 - dev.meta.ai",
+    "url": "https://dev.meta.ai/llama/models/llama-4"
+   }
+  ],
+  "agents": [
+   "sql",
+   "web"
+  ],
+  "rounds": 1,
+  "verification": "valide",
+  "revised": false,
+  "trace": [
+   {
+    "t": 0.0,
+    "node": "guardrail",
+    "type": "observation",
+    "content": "Question acceptée"
+   },
+   {
+    "t": 0.55,
+    "node": "orchestrateur",
+    "type": "decision",
+    "content": "Périmètre : in_scope. La première partie requiert des données de la base SQL, la seconde nécessite une recherche Web pour la version la plus récente. Délégation : sql ← « Quel est le modèle de Meta avec le plus grand nombre de paramètres dans la base ? », web ← « Meta Llama version la plus récente annoncée 2026 »"
+   },
+   {
+    "t": 0.97,
+    "node": "sql",
+    "type": "decision",
+    "content": "Join modeles with organisations, filter organisations.nom LIKE '%Meta%', find maximum parametres_milliards, return model name and parameter count."
+   },
+   {
+    "t": 0.97,
+    "node": "sql",
+    "type": "action",
+    "content": "sql_query"
+   },
+   {
+    "t": 0.97,
+    "node": "sql",
+    "type": "observation",
+    "content": "1 ligne(s) en 0.001 s"
+   },
+   {
+    "t": 0.97,
+    "node": "sql",
+    "type": "observation",
+    "content": "Agent sql terminé : ok (1 élément(s))"
+   },
+   {
+    "t": 4.04,
+    "node": "web",
+    "type": "action",
+    "content": "web_search(« Meta Llama version la plus récente annoncée 2026 ») via duckduckgo"
+   },
+   {
+    "t": 4.04,
+    "node": "web",
+    "type": "observation",
+    "content": "5 résultat(s)"
+   },
+   {
+    "t": 4.04,
+    "node": "web",
+    "type": "observation",
+    "content": "Agent web terminé : ok (5 élément(s))"
+   },
+   {
+    "t": 4.04,
+    "node": "orchestrateur",
+    "type": "decision",
+    "content": "Résultats suffisants → synthèse"
+   },
+   {
+    "t": 4.78,
+    "node": "synthese",
+    "type": "action",
+    "content": "Réponse rédigée à partir de 6 sources"
+   },
+   {
+    "t": 5.38,
+    "node": "verificateur",
+    "type": "decision",
+    "content": "Réponse validée"
+   },
+   {
+    "t": 5.38,
+    "node": "finalisation",
+    "type": "observation",
+    "content": "Statut : ok · 4 source(s) citée(s)"
+   }
+  ],
+  "fact_score": 1.0,
+  "refused": false,
+  "correct": true,
+  "agents_ok": true,
+  "id": "B9",
+  "subset": "multi_source",
+  "config": "agentic_full",
+  "category": "sql+web",
+  "question": "Quel modèle de Meta a le plus de paramètres dans la base, et quelle est la version de Llama la plus récente annoncée par Meta ?",
+  "answerable": true
+ },
+ "multi_source|B10|rag_classique": {
+  "answer": "Le transformeur, aussi appelé modèle auto‑attentif, est une architecture d’apprentissage profond introduite en 2017. Elle repose principalement sur un mécanisme d’attention qui permet au modèle de pondérer les relations entre les différents éléments d’une séquence (par exemple les mots d’une phrase) sans recourir à des connexions récurrentes. Cette architecture est largement utilisée dans le traitement automatique des langues comme base des grands modèles de langage, mais elle peut également être appliquée à d’autres modalités telles que les images, les vidéos ou le son, parfois de façon simultanée[1].\n\n**Modèles avec le meilleur score MMLU et annonces récentes**  \nJe ne dispose pas d'informations suffisantes dans le corpus pour répondre à ces parties de la question.",
+  "status": "insufficient",
+  "seconds": 1.08,
+  "usage": {
+   "llm_calls": 1,
+   "input_tokens": 984,
+   "output_tokens": 467
+  },
+  "sources": [
+   {
+    "type": "document",
+    "label": "03_transformeur.pdf, p. 1"
+   }
+  ],
+  "agents": [
+   "documents"
+  ],
+  "best_score": 0.84,
+  "fact_score": 0.333,
+  "refused": true,
+  "correct": false,
+  "id": "B10",
+  "subset": "multi_source",
+  "config": "rag_classique",
+  "category": "document+sql+web",
+  "question": "Explique ce qu'est un transformeur, cite les trois modèles ayant le meilleur score MMLU dans la base, et indique si des modèles plus récents ont été annoncés depuis selon le Web.",
+  "answerable": true
+ },
+ "multi_source|B10|agentic_full": {
+  "answer": "**1. Qu’est‑ce qu’un transformeur ?**  \nUn transformeur (ou modèle auto‑attentif) est une architecture d’apprentissage profond introduite en 2017. Elle repose essentiellement sur un mécanisme d’attention qui permet de traiter les séquences de façon parallèle, contrairement aux réseaux récurrents précédents. Cette architecture est aujourd’hui la base des grands modèles de langage (LLM) et peut également être appliquée à d’autres modalités (images, vidéos, son) voire à des traitements multimodaux [D1].\n\n**2. Les trois modèles avec le meilleur score MMLU dans la base SQL**  \n\n| Rang | Modèle            | Organisation | Score MMLU |\n|------|-------------------|--------------|------------|\n| 1    | o1                | OpenAI       | 92,3       |\n| 2    | DeepSeek‑R1       | DeepSeek     | 90,8       |\n| 3    | Gemini 1.0 Ultra  | Google       | 90,0       |\n\nCes trois modèles sont les premiers résultats de la requête SQL qui classe les scores MMLU par ordre décroissant [S1].\n\n**3. Annonces de modèles plus récents selon le Web**  \nPlusieurs sources Web récentes (2025‑2026) publient des classements des « meilleurs » LLM, ce qui indique que de nouveaux modèles ont été annoncés depuis les scores MMLU cités :\n\n- Un article intitulé *« Les 10 meilleurs grands modèles de langage (LLM) en 2026 »* recense les modèles les plus performants de 2025‑2026 [W1].  \n- Un autre article, *« Les Meilleurs Modèles de Langage en 2026 »* (24 mars 2026), décrit les performances, les caractéristiques et l’impact de modèles publiés récemment [W3].\n\nCes publications sont datées de 2025‑2026, ce qui montre que des modèles plus récents que ceux listés dans la base SQL ont bien été présentés. Aucun détail chiffré ou nom de modèle n’est fourni dans les extraits disponibles, mais la présence de ces articles confirme l’existence d’annonces récentes [W1][W3].\n\n**Conclusion**  \n- Le transformeur est une architecture d’attention introduite en 2017, à la base des LLM modernes.  \n- Les meilleurs scores MMLU de la base sont détenus par o1 (OpenAI), DeepSeek‑R1 (DeepSeek) et Gemini 1.0 Ultra (Google).  \n- Des sources Web récentes (2025‑2026) indiquent que de nouveaux modèles ont été annoncés depuis, bien que les noms précis ne soient pas détaillés dans les extraits fournis.",
+  "status": "ok",
+  "seconds": 5.8,
+  "usage": {
+   "llm_calls": 4,
+   "input_tokens": 6219,
+   "output_tokens": 1409,
+   "by_role": {
+    "orchestrateur_plan": {
+     "calls": 1,
+     "input_tokens": 1088,
+     "output_tokens": 186
+    },
+    "agent_sql": {
+     "calls": 1,
+     "input_tokens": 1380,
+     "output_tokens": 131
+    },
+    "orchestrateur_synthese": {
+     "calls": 1,
+     "input_tokens": 1571,
+     "output_tokens": 973
+    },
+    "verificateur": {
+     "calls": 1,
+     "input_tokens": 2180,
+     "output_tokens": 119
+    }
+   }
+  },
+  "sources": [
+   {
+    "id": "D1",
+    "type": "document",
+    "label": "03_transformeur.pdf, p. 1",
+    "score": 0.865
+   },
+   {
+    "id": "S1",
+    "type": "sql",
+    "label": "Base SQL llm_ecosystem",
+    "sql": "SELECT m.nom AS modele, o.nom AS organisation, r.score AS score_mmlu\nFROM modeles m\nJOIN organisations o ON m.organisation_id = o.id\nJOIN resultats_benchmarks r ON r.modele_id = m.id\nWHERE r.benchmark = 'MMLU'\nORDER BY r.score DESC\nLIMIT 3"
+   },
+   {
+    "id": "W1",
+    "type": "web",
+    "label": "Les 10 meilleurs grands modèles de langage (LLM) en 2026",
+    "url": "https://botpress.com/fr/blog/best-large-language-models"
+   },
+   {
+    "id": "W3",
+    "type": "web",
+    "label": "Les Meilleurs Modèles de Langage en 2026 | Cédric Martin",
+    "url": "https://www.consultant-geo.paris/articles/les-meilleurs-mod-les-de-langage-en-2026"
+   }
+  ],
+  "agents": [
+   "documents",
+   "sql",
+   "web"
+  ],
+  "rounds": 1,
+  "verification": "valide",
+  "revised": false,
+  "trace": [
+   {
+    "t": 0.0,
+    "node": "guardrail",
+    "type": "observation",
+    "content": "Question acceptée"
+   },
+   {
+    "t": 0.41,
+    "node": "orchestrateur",
+    "type": "decision",
+    "content": "Périmètre : in_scope. La question demande une définition conceptuelle (agent Documents), des données chiffrées (agent SQL) et une recherche d'actualité (agent Web). Délégation : documents ← « transformeur définition principes fonctionnement historique », sql ← « trouver les trois modèles avec le meilleur score MMLU », web ← « modèles de langage annoncés 2025 2026 »"
+   },
+   {
+    "t": 0.53,
+    "node": "documents",
+    "type": "action",
+    "content": "search_documents(« transformeur définition principes fonctionnement historique | Explique ce qu'est un transformeur, cite les trois modèles ayant le meilleur score MMLU dans la base, et indique si des modèles plus récents ont été annoncés depuis selon le Web. »)"
+   },
+   {
+    "t": 0.53,
+    "node": "documents",
+    "type": "observation",
+    "content": "5 extraits, meilleur score 0.86 (seuil 0.80) → pertinent"
+   },
+   {
+    "t": 0.53,
+    "node": "documents",
+    "type": "observation",
+    "content": "Agent documents terminé : ok (5 élément(s))"
+   },
+   {
+    "t": 0.98,
+    "node": "sql",
+    "type": "decision",
+    "content": "Joindre modeles et resultats_benchmarks sur modele_id, filtrer benchmark='MMLU', trier par score décroissant, limiter à 3."
+   },
+   {
+    "t": 0.98,
+    "node": "sql",
+    "type": "action",
+    "content": "sql_query"
+   },
+   {
+    "t": 0.98,
+    "node": "sql",
+    "type": "observation",
+    "content": "3 ligne(s) en 0.001 s"
+   },
+   {
+    "t": 0.98,
+    "node": "sql",
+    "type": "observation",
+    "content": "Agent sql terminé : ok (1 élément(s))"
+   },
+   {
+    "t": 3.26,
+    "node": "web",
+    "type": "action",
+    "content": "web_search(« modèles de langage annoncés 2025 2026 ») via duckduckgo"
+   },
+   {
+    "t": 3.26,
+    "node": "web",
+    "type": "observation",
+    "content": "5 résultat(s)"
+   },
+   {
+    "t": 3.26,
+    "node": "web",
+    "type": "observation",
+    "content": "Agent web terminé : ok (5 élément(s))"
+   },
+   {
+    "t": 3.26,
+    "node": "orchestrateur",
+    "type": "decision",
+    "content": "Résultats suffisants → synthèse"
+   },
+   {
+    "t": 5.05,
+    "node": "synthese",
+    "type": "action",
+    "content": "Réponse rédigée à partir de 11 sources"
+   },
+   {
+    "t": 5.78,
+    "node": "verificateur",
+    "type": "decision",
+    "content": "Réponse validée"
+   },
+   {
+    "t": 5.78,
+    "node": "finalisation",
+    "type": "observation",
+    "content": "Statut : ok · 4 source(s) citée(s)"
+   }
+  ],
+  "fact_score": 1.0,
+  "refused": false,
+  "correct": true,
+  "agents_ok": true,
+  "id": "B10",
+  "subset": "multi_source",
+  "config": "agentic_full",
+  "category": "document+sql+web",
+  "question": "Explique ce qu'est un transformeur, cite les trois modèles ayant le meilleur score MMLU dans la base, et indique si des modèles plus récents ont été annoncés depuis selon le Web.",
+  "answerable": true
+ }
+}
